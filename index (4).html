@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Наша Вселенная C-2411 • Для Катеньки</title>
+    <meta name="theme-color" content="#060812">
+    <meta name="description" content="Наша маленькая космическая вселенная от Лёши">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="C-2411">
+
+    <meta property="og:title" content="Измерение C-2411 — Для Катеньки">
+    <meta property="og:description" content="Наша космическая вселенная от Лёши">
+    <meta property="og:image" content="https://lesha-love.github.io/I-love-Katya/og-image.jpg">
+    <meta property="og:url" content="https://lesha-love.github.io/I-love-Katya/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lesha-love.github.io/I-love-Katya/og-image.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #05060c;
+            --portal-emerald: #34d399;
+            --portal-lime: #4ade80;
+            --portal-cyan: #22d3ee;
+            --portal-violet: #a78bfa;
+            --portal-rose: #f472b6;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.16);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-deep);
+            color: #f4f6fb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+        #galaxyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .space-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52, 211, 153, 0.10), transparent 60%),
+                radial-gradient(ellipse 65% 50% at 90% 80%, rgba(139, 92, 246, 0.12), transparent 60%),
+                radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 6, 12, 0.80) 100%);
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(50px);
+            opacity: 0.28;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+            animation: orbDrift 18s ease-in-out infinite alternate;
+        }
+        @keyframes orbDrift {
+            0% { transform: translate3d(-16px, -12px, 0) scale(1); }
+            100% { transform: translate3d(18px, 16px, 0) scale(1.12); }
+        }
+
+        .liquid-card {
+            position: relative;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.085) 0%,
+                rgba(255, 255, 255, 0.025) 55%,
+                rgba(139, 92, 246, 0.055) 100%
+            );
+            backdrop-filter: blur(24px) saturate(185%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            border-radius: 28px;
+            box-shadow:
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
+                inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
+                0 22px 44px -18px rgba(0, 0, 0, 0.78);
+            overflow: hidden;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+        }
+
+        .liquid-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(103, 232, 249, 0.26) 28%,
+                rgba(255, 255, 255, 0.06) 55%,
+                rgba(167, 139, 250, 0.24) 85%,
+                rgba(52, 211, 153, 0.22) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .liquid-pill {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px) saturate(175%);
+            -webkit-backdrop-filter: blur(18px) saturate(175%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        .liquid-tile {
+            position: relative;
+            background: rgba(255, 255, 255, 0.044);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .liquid-tile:hover {
+            background: rgba(255, 255, 255, 0.088);
+            border-color: rgba(103, 232, 249, 0.34);
+        }
+
+        .liquid-tile:active { transform: scale(0.96); }
+
+        @keyframes portalRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes portalRotateReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes eqWave {
+            0%, 100% { height: 4px; }
+            50% { height: 17px; }
+        }
+
+        .aurora-halo {
+            position: absolute;
+            inset: -24px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(52, 211, 153, 0.16),
+                rgba(34, 211, 238, 0.14),
+                rgba(167, 139, 250, 0.18),
+                rgba(244, 114, 182, 0.14),
+                rgba(52, 211, 153, 0.16)
+            );
+            filter: blur(38px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform, opacity;
+            animation: portalRotate 22s linear infinite;
+            animation-play-state: paused;
+        }
+        .is-playing .aurora-halo {
+            animation-play-state: running;
+            opacity: 0.9;
+        }
+
+        .portal-ring-outer {
+            background: conic-gradient(from 90deg, #4ade80, #22d3ee, #6366f1, #a78bfa, #f472b6, #4ade80);
+            animation: portalRotate 12s linear infinite;
+            animation-play-state: paused;
+        }
+        .portal-ring-inner {
+            background: conic-gradient(from 210deg, rgba(74, 222, 128, 0.9), rgba(34, 211, 238, 0.7), rgba(167, 139, 250, 0.8), rgba(74, 222, 128, 0.9));
+            animation: portalRotateReverse 8s linear infinite;
+            animation-play-state: paused;
+        }
+        .is-playing .portal-ring-outer,
+        .is-playing .portal-ring-inner { animation-play-state: running; }
+
+        .eq-bar {
+            width: 2.5px;
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #4ade80, #22d3ee, #c4b5fd);
+            transition: height 0.25s ease;
+        }
+        .is-playing .eq-bar:nth-child(1) { animation: eqWave 0.72s ease-in-out infinite; }
+        .is-playing .eq-bar:nth-child(2) { animation: eqWave 0.54s ease-in-out infinite 0.12s; }
+        .is-playing .eq-bar:nth-child(3) { animation: eqWave 0.86s ease-in-out infinite 0.22s; }
+        .is-playing .eq-bar:nth-child(4) { animation: eqWave 0.62s ease-in-out infinite 0.08s; }
+
+        .seek-track {
+            position: relative;
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+        }
+        .seek-fill {
+            position: relative;
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #4ade80 0%, #22d3ee 55%, #a78bfa 100%);
+        }
+        .seek-thumb {
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+        }
+
+        input[type="range"].glass-range {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.16);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].glass-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f8fafc;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+        }
+
+        .meter-fill {
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(90deg, #4ade80, #22d3ee, #a78bfa, #f472b6);
+        }
+
+        @keyframes tvStatic {
+            0% { opacity: 0.9; filter: contrast(1.8) brightness(1.3); }
+            30% { opacity: 0.35; filter: blur(1px) contrast(2); }
+            65% { opacity: 0.85; filter: contrast(1.4); }
+            100% { opacity: 1; filter: none; }
+        }
+        .tv-flicker { animation: tvStatic 0.35s ease-out; }
+        .tv-scanlines {
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+        }
+
+        @keyframes scanBeam {
+            0% { top: 0%; opacity: 0.9; }
+            50% { top: calc(100% - 2px); opacity: 1; }
+            100% { top: 0%; opacity: 0.9; }
+        }
+        .scan-beam {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4ade80, #22d3ee, transparent);
+            box-shadow: 0 0 12px #4ade80;
+            animation: scanBeam 1s ease-in-out infinite;
+        }
+
+        .coupon-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(167,139,250,0.055));
+            border: 1px dashed rgba(255, 255, 255, 0.24);
+            transition: all 0.28s ease;
+        }
+        .coupon-activated {
+            border-style: solid !important;
+            border-color: rgba(74, 222, 128, 0.72) !important;
+            background: linear-gradient(135deg, rgba(74,222,128,0.16), rgba(34,211,238,0.12)) !important;
+            box-shadow: 0 0 22px -6px rgba(74, 222, 128, 0.45);
+        }
+
+        .breath-orb {
+            transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 4s ease;
+        }
+        .breath-inhale {
+            transform: scale(1.26);
+            box-shadow: 0 0 42px rgba(74, 222, 128, 0.55), inset 0 0 24px rgba(34, 211, 238, 0.45);
+        }
+        .breath-hold {
+            transform: scale(1.26);
+            box-shadow: 0 0 48px rgba(167, 139, 250, 0.6), inset 0 0 26px rgba(244, 114, 182, 0.35);
+        }
+        .breath-exhale {
+            transform: scale(0.86);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.2);
+        }
+
+        .arcade-target {
+            position: absolute;
+            transform: translate(-50%, -50%) scale(0.3);
+            transition: transform 0.22s ease, opacity 0.25s ease;
+            user-select: none;
+            cursor: pointer;
+            filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+        }
+        .arcade-target.show { transform: translate(-50%, -50%) scale(1); }
+        .arcade-target.pop { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+
+        @keyframes springPop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .spring-in { animation: springPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes floatBurst {
+            0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 120;
+            user-select: none;
+            animation: floatBurst 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hug-glass-btn {
+            background: linear-gradient(
+                135deg,
+                rgba(74, 222, 128, 0.28) 0%,
+                rgba(34, 211, 238, 0.24) 38%,
+                rgba(167, 139, 250, 0.28) 72%,
+                rgba(244, 114, 182, 0.28) 100%
+            );
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36), 0 14px 32px -10px rgba(0, 0, 0, 0.72);
+            transition: transform 0.2s ease;
+        }
+        .hug-glass-btn:active { transform: scale(0.95); }
+
+        .modal-backdrop {
+            background: rgba(5, 6, 12, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        @keyframes sheetUp {
+            0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .sheet-animate { animation: sheetUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        .thin-scroll::-webkit-scrollbar { width: 4px; }
+        .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+        .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+    </style>
+</head>
+<body class="selection:bg-emerald-400/30 selection:text-emerald-100">
+
+    <canvas id="galaxyCanvas"></canvas>
+    <div class="space-vignette"></div>
+    <div class="ambient-orb w-56 h-56 bg-emerald-400/40 top-12 -left-16"></div>
+    <div class="ambient-orb w-64 h-64 bg-violet-500/35 bottom-24 -right-20" style="animation-delay: -6s;"></div>
+
+    <main class="relative z-10 w-full max-w-[480px] mx-auto px-4 pt-6 pb-28 flex flex-col gap-5">
+
+        <header class="text-center flex flex-col items-center gap-3 pt-1">
+            <div class="liquid-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wide text-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(74,222,128,0.95)] animate-pulse"></span>
+                <span>Измерение <span class="font-mono-tech text-emerald-300">C-2411</span> • Сделано с теплом</span>
+            </div>
+
+            <div class="space-y-1">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-300/80 leading-tight">
+                    Наша Вселенная C-2411
+                </h1>
+                <p class="text-[13.5px] text-slate-300/85">
+                    Для Катеньки от Лёши ❤️
+                </p>
+            </div>
+
+            <div class="w-full liquid-card px-3.5 py-3 mt-1">
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                        <span id="timerDays" class="font-mono-tech text-xl font-semibold text-white tabular-nums">0</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">дней</span>
+                    </div>
+                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                        <span id="timerHours" class="font-mono-tech text-xl font-semibold text-white tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">часов</span>
+                    </div>
+                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                        <span id="timerMinutes" class="font-mono-tech text-xl font-semibold text-white tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">минут</span>
+                    </div>
+                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                        <span id="timerSeconds" class="font-mono-tech text-xl font-semibold text-emerald-300 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">секунд</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-2 font-mono-tech tracking-wide select-none">
+                    вместе с
+                    <button id="secretDateBtn" type="button" class="text-emerald-300 hover:text-emerald-200 active:scale-95 transition-all cursor-pointer px-1.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.1]">
+                        24.11.2026
+                    </button>
+                    • во всех измерениях
+                </p>
+            </div>
+        </header>
+
+        <section id="playerCard" class="liquid-card p-5 flex flex-col gap-4">
+            <div class="aurora-halo"></div>
+            <div class="relative z-10 mx-auto w-[180px] h-[180px] flex items-center justify-center my-1">
+                <div class="portal-ring-outer relative w-[168px] h-[168px] rounded-full p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+                    <div class="w-full h-full rounded-full bg-[#05060c] p-[6px] relative flex items-center justify-center overflow-hidden">
+                        <div class="portal-ring-inner absolute inset-3 rounded-full opacity-45 blur-md"></div>
+                        <div class="relative z-10 w-[124px] h-[124px] rounded-full bg-gradient-to-br from-white/[0.08] to-black/65 border border-white/15 backdrop-blur-md flex flex-col items-center justify-center">
+                            <svg class="w-11 h-11 text-white/90 drop-shadow-[0_0_16px_rgba(74,222,128,0.5)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <div class="flex items-end gap-[3px] h-[18px] mt-1">
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h2 id="trackTitle" class="font-display text-lg font-bold text-white truncate">Я и твой кот</h2>
+                    <p class="text-xs text-slate-300/80 mt-0.5 truncate">
+                        <span id="trackArtist">Свидание</span> • <span id="playerStatusText" class="text-emerald-300">нажми play</span>
+                    </p>
+                </div>
+                <button id="playlistToggleBtn" type="button" class="liquid-pill px-3 py-1.5 rounded-full text-[11px] font-medium text-emerald-200 hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer flex items-center gap-1.5">
+                    <span>Плейлист</span>
+                    <span id="playlistChevron" class="text-[9px] transition-transform duration-200">▼</span>
+                </button>
+            </div>
+
+            <audio id="bgMusic" src="music.mp3" preload="metadata"></audio>
+
+            <div id="audioFallback" class="relative z-10 hidden px-3.5 py-2.5 rounded-2xl bg-amber-400/10 border border-amber-300/25 text-[11.5px] text-amber-100/90 leading-snug text-center">
+                Загрузи <span id="missingFileName" class="font-mono-tech font-semibold text-white">music.mp3</span> рядом с <span class="font-mono-tech">index.html</span>, чтобы заиграл трек ✨
+            </div>
+
+            <div class="relative z-10 space-y-2">
+                <div id="seekTrack" class="seek-track" role="slider" aria-label="Позиция трека">
+                    <div id="seekFill" class="seek-fill">
+                        <div class="seek-thumb"></div>
+                    </div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 tabular-nums">
+                    <span id="curTime">0:00</span>
+                    <span id="durTime">0:00</span>
+                </div>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 pt-1">
+                <button id="muteBtn" type="button" aria-label="Звук" class="w-9 h-9 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer shrink-0">
+                    <svg id="volHighIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <svg id="volMuteIcon" class="w-4 h-4 hidden text-rose-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                    </svg>
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <button id="prevTrackBtn" type="button" aria-label="Предыдущий трек" class="w-10 h-10 rounded-full liquid-tile flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+
+                    <button id="playPauseBtn" type="button" aria-label="Играть или пауза" class="w-16 h-16 rounded-full bg-white text-[#05060c] flex items-center justify-center shadow-[0_10px_28px_rgba(255,255,255,0.22),0_0_22px_rgba(74,222,128,0.28)] active:scale-95 transition-transform cursor-pointer shrink-0">
+                        <svg id="playIcon" class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="pauseIcon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+
+                    <button id="nextTrackBtn" type="button" aria-label="Следующий трек" class="w-10 h-10 rounded-full liquid-tile flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                </div>
+
+                <div class="w-16 flex items-center shrink-0">
+                    <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Громкость" class="glass-range w-full">
+                </div>
+            </div>
+
+            <div id="playlistDrawer" class="relative z-10 hidden flex-col gap-1.5 pt-2 border-t border-white/[0.08]">
+                <div id="playlistItems" class="thin-scroll flex flex-col gap-1.5 max-h-[240px] overflow-y-auto pr-0.5"></div>
+            </div>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Архив измерения C-2411</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Нажми на кадр, чтобы открыть</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">📸</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-src="IMG_20261219_144747_460.jpg" data-caption="Лёша" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-emerald-500/15 via-slate-900 to-violet-500/20 border border-white/10">
+                        <img src="IMG_20261219_144747_460.jpg" alt="Лёша" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
+                            <span class="text-2xl opacity-80">🛸</span>
+                            <span class="font-mono-tech text-[9px] text-emerald-300/90 break-all">IMG_20261219_144747_460.jpg</span>
+                        </div>
+                    </div>
+                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Лёша</span>
+                </button>
+
+                <button type="button" data-src="IMG_20261219_144740_123.jpg" data-caption="Катенька" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-pink-500/15 via-slate-900 to-cyan-500/20 border border-white/10">
+                        <img src="IMG_20261219_144740_123.jpg" alt="Катенька" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
+                            <span class="text-2xl opacity-80">🐾</span>
+                            <span class="font-mono-tech text-[9px] text-pink-300/90 break-all">IMG_20261219_144740_123.jpg</span>
+                        </div>
+                    </div>
+                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Катенька</span>
+                </button>
+
+                <button type="button" data-src="IMG_20261219_144803_293.jpg" data-caption="Мы вдвоём" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-violet-500/20 via-slate-900 to-emerald-500/15 border border-white/10">
+                        <img src="IMG_20261219_144803_293.jpg" alt="Мы вдвоём" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
+                            <span class="text-2xl opacity-80">💚</span>
+                            <span class="font-mono-tech text-[9px] text-cyan-300/90 break-all">IMG_20261219_144803_293.jpg</span>
+                        </div>
+                    </div>
+                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Мы вдвоём</span>
+                </button>
+
+                <button type="button" data-src="IMG_20261219_144748_998.jpg" data-caption="Наша вселенная" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
+                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-cyan-500/15 via-slate-900 to-fuchsia-500/20 border border-white/10">
+                        <img src="IMG_20261219_144748_998.jpg" alt="Наша вселенная" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
+                            <span class="text-2xl opacity-80">🌌</span>
+                            <span class="font-mono-tech text-[9px] text-violet-300/90 break-all">IMG_20261219_144748_998.jpg</span>
+                        </div>
+                    </div>
+                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Наша вселенная</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Открой, когда…</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Выбери конверт по настроению</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">💌</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-cat="sad" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
+                    <span class="text-xl">🌧️</span>
+                    <div class="text-[13px] font-semibold text-white leading-snug">Когда грустно</div>
+                </button>
+                <button type="button" data-cat="mom" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
+                    <span class="text-xl">🔥</span>
+                    <div class="text-[13px] font-semibold text-white leading-snug">Когда мама бесит</div>
+                </button>
+                <button type="button" data-cat="miss" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
+                    <span class="text-xl">🥺</span>
+                    <div class="text-[13px] font-semibold text-white leading-snug">Когда скучаешь</div>
+                </button>
+                <button type="button" data-cat="smile" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
+                    <span class="text-xl">✨</span>
+                    <div class="text-[13px] font-semibold text-white leading-snug">Когда хочешь улыбнуться</div>
+                </button>
+            </div>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Почему ты лучшая</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Сюрприз от Лёши на каждый клик</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🐾</span>
+            </div>
+
+            <div class="min-h-[100px] rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 flex items-center justify-center text-center">
+                <p id="compText" class="text-[14px] text-slate-200 leading-relaxed">
+                    Нажми на кнопку — здесь всегда найдётся новая причина, почему ты моя любимая 🐾
+                </p>
+            </div>
+
+            <button id="compNextBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Узнать ещё</span>
+                <span class="text-emerald-300">→</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Межпространственный портал</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Куда сбежим сегодня?</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🌌</span>
+            </div>
+
+            <div id="dimCard" class="min-h-[124px] rounded-2xl bg-gradient-to-br from-emerald-500/[0.06] via-transparent to-violet-500/[0.07] border border-white/[0.09] p-4 flex flex-col justify-center gap-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="dimCode" class="font-mono-tech text-[11px] text-emerald-300 tracking-wider uppercase">ПОРТАЛ ГОТОВ</span>
+                    <span id="dimBadge" class="hidden text-[10.5px] px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/10 text-slate-300"></span>
+                </div>
+                <h4 id="dimTitle" class="font-display text-[15px] font-bold text-white leading-snug">
+                    Нажми на кнопку, чтобы открыть случайное измерение
+                </h4>
+                <p id="dimDesc" class="text-[12.5px] text-slate-300/80 leading-relaxed">
+                    В пушке Лёши припасено бесконечно много уютных миров — без шума, криков и спешки.
+                </p>
+                <div id="dimItemWrap" class="hidden pt-1 flex items-center gap-1.5 text-[11px] text-cyan-200/90">
+                    <span class="opacity-65">С собой возьмём:</span>
+                    <span id="dimItem" class="font-medium text-white"></span>
+                </div>
+            </div>
+
+            <button id="portalBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400/20 via-cyan-400/20 to-violet-400/20 border border-emerald-300/35 active:scale-[0.97] text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>🌀</span>
+                <span>Открыть портал</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Коробка Мисикса</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Нажми, чтобы исполнить уютное желание</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🟦</span>
+            </div>
+
+            <div class="min-h-[86px] rounded-2xl bg-sky-500/[0.06] border border-sky-300/20 p-4 flex items-center justify-center text-center">
+                <p id="meeseeksText" class="text-[13.5px] text-sky-100/95 leading-relaxed">
+                    Я Мистер Мисикс! Посмотри на меня — нажми кнопку, и я выдам милое задание для Лёши ✨
+                </p>
+            </div>
+
+            <button id="meeseeksBtn" type="button" class="w-full py-3 rounded-2xl bg-sky-500/20 border border-sky-300/40 active:scale-95 text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>Нажать на кнопку</span>
+                <span>✨</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Межпространственный ТВ</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Прямой эфир из других измерений</p>
+                </div>
+                <span class="liquid-pill px-2 py-0.5 rounded-full text-[10px] font-mono-tech text-emerald-300">LIVE</span>
+            </div>
+
+            <div id="tvScreen" class="relative rounded-2xl bg-[#03070e] border border-white/15 p-4 min-h-[118px] flex flex-col justify-center gap-1.5 overflow-hidden">
+                <div class="tv-scanlines absolute inset-0"></div>
+                <div class="relative z-10 flex items-center justify-between text-[10.5px] font-mono-tech text-cyan-300/90 uppercase tracking-wider">
+                    <span id="tvChannel">КАНАЛ C-2411</span>
+                    <span class="text-rose-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span> В ЭФИРЕ</span>
+                </div>
+                <h4 id="tvShow" class="relative z-10 font-display text-[15px] font-bold text-white leading-snug">
+                    Шоу «Лёша и Катя»
+                </h4>
+                <p id="tvDesc" class="relative z-10 text-[12.5px] text-slate-300/85 leading-relaxed">
+                    Экстренный выпуск: учёные подтвердили, что в этой галактике невозможно быть милее Катеньки.
+                </p>
+            </div>
+
+            <button id="tvNextBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Переключить канал</span>
+                <span class="text-cyan-300">📺</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Сканер кулонов (Меч &amp; Сердце)</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Проверка синхронизации в измерении C-2411</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">⚔️</span>
+            </div>
+
+            <div class="relative rounded-2xl bg-white/[0.03] border border-white/[0.09] p-4 min-h-[96px] flex flex-col items-center justify-center text-center overflow-hidden gap-1.5">
+                <div id="scanBeam" class="scan-beam hidden"></div>
+                <span id="scanCode" class="font-mono-tech text-[11px] text-emerald-300 tracking-wider uppercase">ОЖИДАНИЕ СКАНИРОВАНИЯ</span>
+                <p id="scanResult" class="text-[13px] text-slate-200 leading-relaxed">
+                    Нажми на кнопку, чтобы проверить связь между нашими кулонами в измерении C-2411.
+                </p>
+            </div>
+
+            <button id="scanBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Запустить сканер</span>
+                <span class="text-emerald-300">❤️</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Сигнал из портала</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">СМС из нашего скорого будущего</p>
+                </div>
+                <span class="liquid-pill px-2 py-0.5 rounded-full text-[10px] font-mono-tech text-emerald-300">SIGNAL</span>
+            </div>
+
+            <div class="min-h-[104px] rounded-2xl bg-gradient-to-br from-emerald-500/[0.07] via-transparent to-cyan-500/[0.07] border border-emerald-300/20 p-4 flex flex-col justify-center gap-1.5 text-center">
+                <span id="signalMeta" class="font-mono-tech text-[10.5px] text-emerald-300/90 uppercase tracking-wider">ПРИЁМНИК ГОТОВ</span>
+                <p id="signalText" class="text-[13.5px] text-slate-100 leading-relaxed">
+                    Поймай короткое сообщение из дня, когда мы уже рядом и смеёмся над сегодняшними препятствиями.
+                </p>
+            </div>
+
+            <button id="signalBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Поймать сигнал</span>
+                <span class="text-emerald-300">📡</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Дневник совпадений C-2411</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Почему из всей мультивселенной — именно мы</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">📓</span>
+            </div>
+
+            <div class="min-h-[100px] rounded-2xl bg-gradient-to-br from-violet-500/[0.07] via-transparent to-pink-500/[0.07] border border-violet-300/20 p-4 flex items-center justify-center text-center">
+                <p id="coincText" class="text-[13.5px] text-slate-100 leading-relaxed">
+                    Миллиарды случайностей могли развести нас по разным веткам времени — но мы оказались здесь.
+                </p>
+            </div>
+
+            <button id="coincBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Открыть запись</span>
+                <span class="text-violet-300">✦</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Измеритель любви Лёши</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Нажимай, чтобы проверить предел шкалы</p>
+                </div>
+                <span id="loveMeterBadge" class="font-mono-tech text-[12px] font-semibold text-emerald-300">100%</span>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                <div id="loveMeterBar" class="meter-fill h-full rounded-full" style="width: 24%;"></div>
+            </div>
+
+            <p id="loveMeterMsg" class="text-[13px] text-slate-200/90 text-center min-h-[20px]">
+                Датчик прогревается… нажми на кнопку!
+            </p>
+
+            <button id="loveMeterBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span>Замерить ещё сильнее</span>
+                <span class="text-rose-300">∞</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Арсенал сюрпризов</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Активируй купон и пришли скрин Лёше</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🎟️</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">💋</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Зачмокать и не отпускать</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🎬</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Кино под одеялом</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🍫</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Вкусняшки за мой счёт</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🌙</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Прогулка без повода</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🫂</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Тёплые объятия без лимита</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🗺️</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Свидание по твоему плану</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">📞</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Ночной разговор до сна</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
+                    <span class="text-lg">🎁</span>
+                    <span class="text-[12.5px] font-semibold text-white leading-snug">Сюрприз от Лёши</span>
+                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Ночной разговор</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Если не спится — просто подыши со мной</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🌙</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center py-4 gap-4">
+                <div id="breathOrb" class="breath-orb w-32 h-32 rounded-full bg-gradient-to-br from-emerald-400/25 via-cyan-400/20 to-violet-500/30 border border-white/25 flex flex-col items-center justify-center text-center shadow-[0_0_24px_rgba(52,211,153,0.2)]">
+                    <span id="breathPhase" class="font-display text-base font-bold text-white">Готова?</span>
+                    <span id="breathTimer" class="font-mono-tech text-[11px] text-emerald-200/90 mt-0.5">4 • 4 • 4</span>
+                </div>
+
+                <p id="nightPhrase" class="text-[13px] text-slate-200/90 text-center leading-relaxed min-h-[40px] transition-opacity duration-500 px-2">
+                    Весь шум за дверью тебя сейчас не касается. Тут только тишина и тепло.
+                </p>
+            </div>
+
+            <button id="breathToggleBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                <span id="breathBtnLabel">Начать дыхание 4–4–4</span>
+            </button>
+        </section>
+
+        <section class="liquid-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-base font-bold text-white">Поймай портал</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Антистресс без таймера и проигрыша</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🌀</span>
+            </div>
+
+            <div id="arcadeArea" class="relative w-full h-[180px] rounded-2xl bg-[#04070e]/90 border border-white/10 overflow-hidden flex items-center justify-center">
+                <p id="arcadeHint" class="text-[12.5px] text-slate-400/90 text-center px-4 pointer-events-none select-none">
+                    Нажми «Запустить», чтобы ловить порталы, сердечки и котиков
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+                <p id="arcadeCaption" class="text-[12.5px] text-emerald-200/90 leading-snug min-h-[18px]">
+                    Просто залипай и отдыхай ✨
+                </p>
+                <button id="arcadeToggleBtn" type="button" class="px-4 py-2 rounded-full liquid-tile text-[12.5px] font-semibold text-white shrink-0 cursor-pointer">
+                    Запустить
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center text-[11.5px] text-slate-500 pt-2 pb-4 font-mono-tech">
+            C-2411 • всегда рядом, твой Лёша
+        </footer>
+    </main>
+
+    <div class="fixed bottom-4 left-0 right-0 z-40 px-4 flex flex-col items-center gap-2 pointer-events-none">
+        <div id="toastBox" class="opacity-0 translate-y-2 transition-all duration-300 liquid-pill px-4 py-2 rounded-full text-[12.5px] font-medium text-white max-w-[400px] text-center shadow-xl"></div>
+        <button id="hugBtn" type="button" class="pointer-events-auto hug-glass-btn w-full max-w-[448px] py-3.5 px-6 rounded-full text-[14.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+            <span>Обнять через экран</span>
+            <span aria-hidden="true">🫂</span>
+        </button>
+    </div>
+
+    <div id="noteModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 sm:p-5 modal-backdrop">
+        <div class="liquid-card sheet-animate w-full max-w-[420px] p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalEmoji" class="text-2xl">💌</span>
+                    <h4 id="modalTitle" class="font-display text-lg font-bold text-white leading-tight">Заголовок</h4>
+                </div>
+                <button id="modalCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 min-h-[120px]">
+                <p id="modalBody" class="text-[14px] text-slate-100 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <span class="text-[12px] text-slate-400">твой Лёша</span>
+                <button id="modalNextBtn" type="button" class="px-4 py-2.5 rounded-full bg-white text-[#05060c] text-[12.5px] font-semibold active:scale-95 transition-transform cursor-pointer">
+                    Ещё одну записку →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="secretModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 sm:p-5 modal-backdrop">
+        <div class="liquid-card sheet-animate w-full max-w-[420px] p-6 space-y-4 max-h-[88vh] flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🔐</span>
+                    <div>
+                        <h4 class="font-display text-lg font-bold text-white leading-tight">Секретное письмо</h4>
+                        <p class="font-mono-tech text-[10.5px] text-emerald-300">24.11.2026 • только для Катеньки</p>
+                    </div>
+                </div>
+                <button id="secretCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+            </div>
+
+            <div class="thin-scroll rounded-2xl bg-gradient-to-br from-emerald-500/[0.06] via-white/[0.02] to-violet-500/[0.08] border border-white/10 p-4 overflow-y-auto space-y-3 text-[13.5px] text-slate-100 leading-relaxed">
+                <p>Моя родная Катенька, мой любимый котёночек,</p>
+                <p>Если ты нажала три раза на нашу дату — знай, я спрятал это письмо специально для тебя. Без всякого рандома, просто самые честные слова от меня.</p>
+                <p>С 24 ноября 2026 года ты стала для меня человеком, с которым хочется делиться всем: самыми глупыми мемами, уставшими вечерами, тишиной в наушниках и планами на завтра. Даже когда вокруг шумно, дома тяжело, или нас разделяет целый город — я всё равно мысленно с тобой.</p>
+                <p>Я очень ценю твою нежность, твою улыбку и то, как ты остаёшься собой, несмотря ни на что. Всё, чего я хочу — чтобы тебе рядом со мной было спокойно, тепло и безопасно.</p>
+                <p>Все сюрпризы, купоны и объятия никуда не денутся — они ждут момента, когда я наконец-то прижму тебя к себе и не отпущу.</p>
+                <p class="font-semibold text-emerald-200 pt-1">Люблю тебя во всех измерениях.<br>Всегда твой Лёша ❤️🐾</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="liquid-card sheet-animate w-full max-w-[400px] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <span id="lightboxCaption" class="font-display text-[15px] font-bold text-white truncate">Фото</span>
+                <button id="lightboxCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+            </div>
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-950/70 border border-white/10 flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover">
+                <div id="lightboxFallback" class="hidden flex flex-col items-center justify-center gap-2 p-6 text-center">
+                    <span class="text-4xl">🖼️</span>
+                    <p id="lightboxFile" class="font-mono-tech text-xs text-emerald-300 break-all"></p>
+                    <p class="text-[11.5px] text-slate-400">Загрузи этот файл рядом с index.html</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            class ShuffleDeck {
+                constructor(items) {
+                    this.source = Array.isArray(items) ? items.slice() : [];
+                    this.queue = [];
+                    this.lastItem = null;
+                }
+                refill() {
+                    const arr = this.source.slice();
+                    for (let i = arr.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        const tmp = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = tmp;
+                    }
+                    if (this.lastItem !== null && arr.length > 1 && arr[arr.length - 1] === this.lastItem) {
+                        const tmp = arr[0];
+                        arr[0] = arr[arr.length - 1];
+                        arr[arr.length - 1] = tmp;
+                    }
+                    this.queue = arr;
+                }
+                next() {
+                    if (this.queue.length === 0) this.refill();
+                    const item = this.queue.pop();
+                    this.lastItem = item;
+                    return item;
+                }
+            }
+
+            function pick(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function buildUniquePool(seed, factory, target) {
+                const set = new Set(seed);
+                let guard = 0;
+                while (set.size < target && guard < target * 20) {
+                    set.add(factory());
+                    guard++;
+                }
+                return Array.from(set);
+            }
+
+            const toastBox = document.getElementById('toastBox');
+            let toastTimer = null;
+
+            function showToast(text) {
+                if (!toastBox) return;
+                toastBox.textContent = text;
+                toastBox.classList.remove('opacity-0', 'translate-y-2');
+                toastBox.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastBox.classList.remove('opacity-100', 'translate-y-0');
+                    toastBox.classList.add('opacity-0', 'translate-y-2');
+                }, 3200);
+            }
+
+            function spawnBurst(x, y, symbols, count) {
+                const total = Math.min(count || 16, 20);
+                for (let i = 0; i < total; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'burst-particle';
+                    el.textContent = pick(symbols);
+                    const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+                    const dist = Math.random() * 130 + 60;
+                    el.style.left = x + 'px';
+                    el.style.top = y + 'px';
+                    el.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                    el.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                    el.style.setProperty('--dy', (Math.sin(angle) * dist - 95) + 'px');
+                    el.style.setProperty('--rot', ((Math.random() - 0.5) * 55) + 'deg');
+                    el.style.animationDuration = (Math.random() * 0.4 + 1.15) + 's';
+                    document.body.appendChild(el);
+                    el.addEventListener('animationend', function () { el.remove(); });
+                }
+            }
+
+            const gCanvas = document.getElementById('galaxyCanvas');
+            const gCtx = gCanvas.getContext('2d');
+            let gW = 0, gH = 0, stars = [], nebulae = [], comets = [], trail = [];
+            let animId = null, isPageVisible = !document.hidden, resizeTimer = null;
+
+            function spawnComet() {
+                comets.push({
+                    x: Math.random() * gW * 0.8 + gW * 0.2,
+                    y: -20,
+                    vx: -(Math.random() * 5 + 4),
+                    vy: Math.random() * 3.5 + 2.5,
+                    len: Math.random() * 70 + 55,
+                    alpha: 1,
+                    color: pick(['74,222,128', '34,211,238', '244,114,182', '255,255,255'])
+                });
+            }
+
+            function initGalaxy() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                gW = window.innerWidth;
+                gH = window.innerHeight;
+                gCanvas.width = gW * dpr;
+                gCanvas.height = gH * dpr;
+                gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const starCount = Math.min(95, Math.floor((gW * gH) / 8500));
+                stars = Array.from({ length: starCount }, function () {
+                    return {
+                        x: Math.random() * gW,
+                        y: Math.random() * gH,
+                        r: Math.random() * 1.2 + 0.35,
+                        alpha: Math.random() * 0.6 + 0.2,
+                        speed: Math.random() * 0.015 + 0.005,
+                        phase: Math.random() * Math.PI * 2,
+                        tint: pick(['255,255,255', '186,230,253', '167,243,208', '221,214,254'])
+                    };
+                });
+
+                nebulae = [
+                    { x: gW * 0.2, y: gH * 0.2, r: Math.max(gW, gH) * 0.38, vx: 0.1, vy: 0.07, c: '52,211,153', a: 0.09 },
+                    { x: gW * 0.85, y: gH * 0.4, r: Math.max(gW, gH) * 0.36, vx: -0.08, vy: 0.09, c: '34,211,238', a: 0.075 },
+                    { x: gW * 0.45, y: gH * 0.8, r: Math.max(gW, gH) * 0.4, vx: 0.06, vy: -0.08, c: '139,92,246', a: 0.095 }
+                ];
+            }
+
+            function renderGalaxy() {
+                if (!isPageVisible) {
+                    animId = null;
+                    return;
+                }
+                gCtx.clearRect(0, 0, gW, gH);
+
+                for (let i = 0; i < nebulae.length; i++) {
+                    const n = nebulae[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < -n.r * 0.4 || n.x > gW + n.r * 0.4) n.vx *= -1;
+                    if (n.y < -n.r * 0.4 || n.y > gH + n.r * 0.4) n.vy *= -1;
+                    const grad = gCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+                    grad.addColorStop(0, 'rgba(' + n.c + ',' + n.a + ')');
+                    grad.addColorStop(1, 'rgba(' + n.c + ',0)');
+                    gCtx.fillStyle = grad;
+                    gCtx.beginPath();
+                    gCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    gCtx.fill();
+                }
+
+                const t = performance.now() * 0.001;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const a = s.alpha * (0.55 + 0.45 * Math.sin(t * (1 + s.speed * 35) + s.phase));
+                    gCtx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
+                    gCtx.beginPath();
+                    gCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    gCtx.fill();
+                }
+
+                if (Math.random() < 0.004 && comets.length < 2) spawnComet();
+                for (let i = comets.length - 1; i >= 0; i--) {
+                    const c = comets[i];
+                    c.x += c.vx;
+                    c.y += c.vy;
+                    c.alpha -= 0.009;
+                    if (c.alpha <= 0 || c.x < -c.len || c.y > gH + c.len) {
+                        comets.splice(i, 1);
+                        continue;
+                    }
+                    const tailGrad = gCtx.createLinearGradient(c.x, c.y, c.x - c.vx * 10, c.y - c.vy * 10);
+                    tailGrad.addColorStop(0, 'rgba(' + c.color + ',' + c.alpha.toFixed(2) + ')');
+                    tailGrad.addColorStop(1, 'rgba(' + c.color + ',0)');
+                    gCtx.strokeStyle = tailGrad;
+                    gCtx.lineWidth = 2;
+                    gCtx.beginPath();
+                    gCtx.moveTo(c.x, c.y);
+                    gCtx.lineTo(c.x - c.vx * 10, c.y - c.vy * 10);
+                    gCtx.stroke();
+                }
+
+                for (let i = trail.length - 1; i >= 0; i--) {
+                    const p = trail[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 0.032;
+                    if (p.life <= 0) {
+                        trail.splice(i, 1);
+                        continue;
+                    }
+                    gCtx.fillStyle = 'rgba(' + p.c + ',' + p.life.toFixed(2) + ')';
+                    gCtx.beginPath();
+                    gCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+                    gCtx.fill();
+                }
+
+                animId = requestAnimationFrame(renderGalaxy);
+            }
+
+            function addTrailSpark(x, y) {
+                if (trail.length > 40) trail.shift();
+                trail.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4 - 0.4,
+                    r: Math.random() * 2.8 + 1.5,
+                    life: 1,
+                    c: pick(['74,222,128', '34,211,238', '244,114,182', '196,181,253'])
+                });
+            }
+
+            window.addEventListener('pointermove', function (e) {
+                if (isPageVisible && Math.random() < 0.65) addTrailSpark(e.clientX, e.clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', function (e) {
+                if (isPageVisible && e.touches && e.touches[0]) {
+                    addTrailSpark(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            document.addEventListener('visibilitychange', function () {
+                isPageVisible = !document.hidden;
+                if (isPageVisible && !animId) renderGalaxy();
+            });
+
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(initGalaxy, 150);
+            });
+            initGalaxy();
+            renderGalaxy();
+
+            const START_DATE = new Date('2026-11-24T00:00:00');
+            const elDays = document.getElementById('timerDays');
+            const elHours = document.getElementById('timerHours');
+            const elMinutes = document.getElementById('timerMinutes');
+            const elSeconds = document.getElementById('timerSeconds');
+            const pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
+
+            function tickTimer() {
+                const total = Math.floor(Math.max(0, Date.now() - START_DATE.getTime()) / 1000);
+                elDays.textContent = Math.floor(total / 86400);
+                elHours.textContent = pad2(Math.floor((total % 86400) / 3600));
+                elMinutes.textContent = pad2(Math.floor((total % 3600) / 60));
+                elSeconds.textContent = pad2(total % 60);
+            }
+            tickTimer();
+            setInterval(tickTimer, 1000);
+
+            const secretDateBtn = document.getElementById('secretDateBtn');
+            const secretModal = document.getElementById('secretModal');
+            const secretCloseBtn = document.getElementById('secretCloseBtn');
+            let secretClicks = 0, secretResetTimer = null;
+
+            secretDateBtn.addEventListener('click', function (e) {
+                secretClicks++;
+                clearTimeout(secretResetTimer);
+                secretResetTimer = setTimeout(function () { secretClicks = 0; }, 1500);
+                if (secretClicks >= 3) {
+                    secretClicks = 0;
+                    const rect = secretDateBtn.getBoundingClientRect();
+                    spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🔐', '❤️', '✨', '💚', '🐾'], 18);
+                    secretModal.classList.remove('hidden');
+                    secretModal.classList.add('flex');
+                }
+            });
+            secretCloseBtn.addEventListener('click', function () {
+                secretModal.classList.add('hidden');
+                secretModal.classList.remove('flex');
+            });
+            secretModal.addEventListener('click', function (e) {
+                if (e.target === secretModal) {
+                    secretModal.classList.add('hidden');
+                    secretModal.classList.remove('flex');
+                }
+            });
+
+            const playlist = [
+                { title: 'Я и твой кот', artist: 'Свидание', src: 'music.mp3' },
+                { title: 'Случайная любовь', artist: 'Свидание', src: 'track2.mp3' },
+                { title: 'Выше домов', artist: 'Сироткин', src: 'track3.mp3' },
+                { title: 'Август', artist: 'Сироткин', src: 'track4.mp3' },
+                { title: 'Тёмно-оранжевый закат', artist: 'Папин Олимпос', src: 'track5.mp3' },
+                { title: 'Батареи', artist: 'Нервы', src: 'track6.mp3' }
+            ];
+            let currentTrackIdx = 0;
+
+            const bgMusic = document.getElementById('bgMusic');
+            const playerCard = document.getElementById('playerCard');
+            const trackTitleEl = document.getElementById('trackTitle');
+            const trackArtistEl = document.getElementById('trackArtist');
+            const missingFileNameEl = document.getElementById('missingFileName');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const prevTrackBtn = document.getElementById('prevTrackBtn');
+            const nextTrackBtn = document.getElementById('nextTrackBtn');
+            const playlistToggleBtn = document.getElementById('playlistToggleBtn');
+            const playlistChevron = document.getElementById('playlistChevron');
+            const playlistDrawer = document.getElementById('playlistDrawer');
+            const playlistItemsEl = document.getElementById('playlistItems');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const playerStatusText = document.getElementById('playerStatusText');
+            const audioFallback = document.getElementById('audioFallback');
+            const seekTrack = document.getElementById('seekTrack');
+            const seekFill = document.getElementById('seekFill');
+            const curTime = document.getElementById('curTime');
+            const durTime = document.getElementById('durTime');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const muteBtn = document.getElementById('muteBtn');
+            const volHighIcon = document.getElementById('volHighIcon');
+            const volMuteIcon = document.getElementById('volMuteIcon');
+
+            bgMusic.volume = parseFloat(volumeSlider.value);
+
+            function fmtTime(sec) {
+                if (!Number.isFinite(sec) || sec < 0) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return m + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function setPlayingUI(playing) {
+                playerCard.classList.toggle('is-playing', playing);
+                playIcon.classList.toggle('hidden', playing);
+                pauseIcon.classList.toggle('hidden', !playing);
+                playerStatusText.textContent = playing ? 'играет для тебя' : 'на паузе';
+            }
+
+            function renderPlaylist() {
+                playlistItemsEl.innerHTML = '';
+                playlist.forEach(function (track, idx) {
+                    const isActive = idx === currentTrackIdx;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-left transition-all cursor-pointer border ' +
+                        (isActive
+                            ? 'bg-emerald-400/15 border-emerald-300/45'
+                            : 'bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.07]');
+                    btn.innerHTML =
+                        '<div class="min-w-0">' +
+                        '<p class="text-[12.5px] font-semibold truncate ' + (isActive ? 'text-emerald-200' : 'text-white/90') + '">' + track.title + '</p>' +
+                        '<p class="text-[10.5px] text-slate-400 truncate">' + track.artist + '</p>' +
+                        '</div>' +
+                        '<span class="font-mono-tech text-[10px] shrink-0 ' + (isActive ? 'text-emerald-300' : 'text-slate-500') + '">' + (isActive ? '♪' : track.src) + '</span>';
+                    btn.addEventListener('click', function () { loadTrack(idx, true); });
+                    playlistItemsEl.appendChild(btn);
+                });
+            }
+
+            function loadTrack(idx, autoPlay) {
+                currentTrackIdx = (idx + playlist.length) % playlist.length;
+                const track = playlist[currentTrackIdx];
+                trackTitleEl.textContent = track.title;
+                trackArtistEl.textContent = track.artist;
+                missingFileNameEl.textContent = track.src;
+                audioFallback.classList.add('hidden');
+                seekFill.style.width = '0%';
+                curTime.textContent = '0:00';
+                durTime.textContent = '0:00';
+                bgMusic.src = track.src;
+                try { bgMusic.load(); } catch (_) {}
+                renderPlaylist();
+
+                if (autoPlay) {
+                    const p = bgMusic.play();
+                    if (p && typeof p.then === 'function') {
+                        p.then(function () {
+                            audioFallback.classList.add('hidden');
+                            setPlayingUI(true);
+                        }).catch(function () {
+                            audioFallback.classList.remove('hidden');
+                            setPlayingUI(false);
+                            playerStatusText.textContent = 'нет ' + track.src;
+                        });
+                    }
+                } else {
+                    setPlayingUI(false);
+                }
+            }
+
+            playlistToggleBtn.addEventListener('click', function () {
+                const isHidden = playlistDrawer.classList.toggle('hidden');
+                playlistDrawer.classList.toggle('flex', !isHidden);
+                playlistChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+
+            bgMusic.addEventListener('loadedmetadata', function () {
+                durTime.textContent = fmtTime(bgMusic.duration);
+                audioFallback.classList.add('hidden');
+            });
+            bgMusic.addEventListener('timeupdate', function () {
+                if (bgMusic.duration > 0) {
+                    seekFill.style.width = ((bgMusic.currentTime / bgMusic.duration) * 100) + '%';
+                    curTime.textContent = fmtTime(bgMusic.currentTime);
+                }
+            });
+            bgMusic.addEventListener('ended', function () { loadTrack(currentTrackIdx + 1, true); });
+            bgMusic.addEventListener('error', function () {
+                const track = playlist[currentTrackIdx];
+                missingFileNameEl.textContent = track.src;
+                audioFallback.classList.remove('hidden');
+                setPlayingUI(false);
+                playerStatusText.textContent = 'нет ' + track.src;
+            });
+
+            playPauseBtn.addEventListener('click', function () {
+                const track = playlist[currentTrackIdx];
+                if (bgMusic.paused) {
+                    const p = bgMusic.play();
+                    if (p && typeof p.then === 'function') {
+                        p.then(function () {
+                            audioFallback.classList.add('hidden');
+                            setPlayingUI(true);
+                        }).catch(function () {
+                            missingFileNameEl.textContent = track.src;
+                            audioFallback.classList.remove('hidden');
+                            setPlayingUI(false);
+                            playerStatusText.textContent = 'добавь ' + track.src;
+                        });
+                    }
+                } else {
+                    bgMusic.pause();
+                    setPlayingUI(false);
+                }
+            });
+
+            prevTrackBtn.addEventListener('click', function () { loadTrack(currentTrackIdx - 1, !bgMusic.paused); });
+            nextTrackBtn.addEventListener('click', function () { loadTrack(currentTrackIdx + 1, !bgMusic.paused); });
+
+            seekTrack.addEventListener('click', function (e) {
+                if (!bgMusic.duration) return;
+                const rect = seekTrack.getBoundingClientRect();
+                bgMusic.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * bgMusic.duration;
+            });
+            volumeSlider.addEventListener('input', function (e) {
+                bgMusic.volume = parseFloat(e.target.value);
+                bgMusic.muted = bgMusic.volume === 0;
+                volHighIcon.classList.toggle('hidden', bgMusic.muted);
+                volMuteIcon.classList.toggle('hidden', !bgMusic.muted);
+            });
+            muteBtn.addEventListener('click', function () {
+                bgMusic.muted = !bgMusic.muted;
+                volHighIcon.classList.toggle('hidden', bgMusic.muted);
+                volMuteIcon.classList.toggle('hidden', !bgMusic.muted);
+            });
+
+            renderPlaylist();
+
+            const lightboxModal = document.getElementById('lightboxModal');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxFallback = document.getElementById('lightboxFallback');
+            const lightboxFile = document.getElementById('lightboxFile');
+            const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+            document.querySelectorAll('.photo-slot').forEach(function (slot) {
+                slot.addEventListener('click', function () {
+                    const src = slot.dataset.src;
+                    lightboxCaption.textContent = slot.dataset.caption;
+                    lightboxFile.textContent = src;
+                    lightboxImg.classList.remove('hidden');
+                    lightboxFallback.classList.add('hidden');
+                    lightboxImg.onerror = function () {
+                        lightboxImg.classList.add('hidden');
+                        lightboxFallback.classList.remove('hidden');
+                    };
+                    lightboxImg.src = src;
+                    lightboxModal.classList.remove('hidden');
+                    lightboxModal.classList.add('flex');
+                });
+            });
+
+            lightboxCloseBtn.addEventListener('click', function () {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+            });
+            lightboxModal.addEventListener('click', function (e) {
+                if (e.target === lightboxModal) {
+                    lightboxModal.classList.add('hidden');
+                    lightboxModal.classList.remove('flex');
+                }
+            });
+
+            const noteCategories = {
+                sad: {
+                    emoji: '🌧️',
+                    title: 'Когда грустно',
+                    deck: new ShuffleDeck(buildUniquePool(
+                        [
+                            'Котёночек, если сегодня на душе тяжело — это не навсегда. Просто выдохни и побудем в тишине нашей галактики.',
+                            'Тебе не обязательно всегда улыбаться и быть сильной. Можно просто полежать под пледом и послушать «Я и твой кот».',
+                            'Грустные дни — это просто дождь в нашем измерении. Скоро снова выглянет солнце, а я пока подержу над тобой зонт.'
+                        ],
+                        function () {
+                            return pick(['Котёночек, ', 'Котя, ', 'Моя хорошая, ', 'Катенька, ', 'Мяурмесса, ', 'Родная моя, ', 'Маленькая, ']) +
+                                pick([
+                                    'просто выдохни и не ругай себя за это настроение.',
+                                    'я рядом и никуда тебя не тороплю.',
+                                    'грустить — это нормально, ты живая и очень настоящая.',
+                                    'позволь себе просто отдохнуть от всего шума и дел.',
+                                    'включи наш трек в наушниках и представь, что мы под одним пледом.',
+                                    'всё тяжёлое обязательно пройдёт, а наше тепло останется.',
+                                    'можно просто полежать, ничего не решать и не отвечать никому.',
+                                    'если хочется поплакать или помолчать — я рядом и поддержу в любом случае.',
+                                    'даже в самый серый вечер ты для меня самый светлый человек.',
+                                    'никакая грусть не отменит того, как сильно я тебя люблю.',
+                                    'сделай себе тёплый чай и просто выдохни всю усталость.',
+                                    'мы обязательно переживём и этот день, как переживали все остальные.'
+                                ]) + '\n\n' +
+                                pick([
+                                    'Твой Лёша крепко обнимает тебя через экран ❤️',
+                                    'Помни: мы с тобой команда Меча и Сердца.',
+                                    'С 24 ноября ты больше не одна ни в одном измерении.',
+                                    'Я мысленно глажу тебя по голове и не отпускаю 🫂',
+                                    'Завтра станет чуточку легче, я точно знаю ✨',
+                                    'Просто будь собой, моя любимая коть 🐾'
+                                ]);
+                        },
+                        120
+                    ))
+                },
+                mom: {
+                    emoji: '🔥',
+                    title: 'Когда мама бесит',
+                    deck: new ShuffleDeck(buildUniquePool(
+                        [
+                            'Котёночек, когда дома кричат и давят — это не про тебя и не твоя вина. Не принимай чужие эмоции на свой счёт.',
+                            'Обидно, когда срываются именно на тебе. Ты вообще этого не заслуживаешь, слышишь?',
+                            'Представь, что вокруг тебя силовой щит измерения C-2411 — чужие крики просто отскакивают.'
+                        ],
+                        function () {
+                            return pick(['Котя, ', 'Котёночек, ', 'Катенька, ', 'Мяурмесса, ', 'Родная, ', 'Маленькая, ']) +
+                                pick([
+                                    'чужие крики — это их эмоции, а не твоя вина.',
+                                    'сейчас спорить себе дороже, лучше просто побереги свои нервы.',
+                                    'надевай наушники — пусть этот шум останется за дверью.',
+                                    'ты не заслуживаешь того, чтобы на тебе срывались.',
+                                    'даже если сегодня не вышло встретиться — наше время обязательно будет.',
+                                    'просто переключись на чай, тикток или наш сайт.',
+                                    'закрой дверь, сделай глубокий вдох и мысленно перенесись ко мне.',
+                                    'тебе не нужно доказывать, что ты хорошая — я и так это знаю.',
+                                    'пусть все ворчат сколько угодно, в нашей вселенной тихо и спокойно.',
+                                    'ты умничка уже потому, что держишься и не ломаешься.',
+                                    'скоро этот шум стихнет, а мы с тобой всё равно будем вместе.'
+                                ]) + '\n\n' +
+                                pick([
+                                    'Я полностью на твоей стороне. Всегда.',
+                                    'Держу за тебя кулачки и обнимаю крепко-крепко 🫂',
+                                    'Твой Лёша рядом, как немного отойдёшь — пиши.',
+                                    'Выдыхай, моя хорошая. Ты сильнее, чем кажется 💚',
+                                    'Наше измерение C-2411 — зона без криков и упрёков 🌀'
+                                ]);
+                        },
+                        120
+                    ))
+                },
+                miss: {
+                    emoji: '🥺',
+                    title: 'Когда скучаешь',
+                    deck: new ShuffleDeck(buildUniquePool(
+                        [
+                            'Я тоже скучаю по тебе, мяурмесса моя. Даже через экраны ты постоянно у меня в голове.',
+                            'Представь, что я прямо сейчас подошёл сзади, обнял за плечи и уткнулся носом в макушку.',
+                            'Расстояние между нами — это просто временная настройка карты, скоро мы снова будем рядом.'
+                        ],
+                        function () {
+                            return pick(['Котёночек, ', 'Котя, ', 'Моя хорошая, ', 'Мяурмесса, ', 'Катенька, ', 'Родная моя, ']) +
+                                pick([
+                                    'каждый раз, когда вижу смешной мем, первая мысль — скинуть тебе.',
+                                    'с 24 ноября ты стала моим самым главным человеком.',
+                                    'я мысленно держу тебя за руку прямо сейчас.',
+                                    'наши парные кулоны с мечом и сердцем напоминают, что мы рядом.',
+                                    'скоро снова увидимся и обнимемся без всякой спешки.',
+                                    'даже когда мы не переписываемся, я всё равно думаю о тебе.',
+                                    'я уже считаю часы до того момента, когда снова услышу твой смех вживую.',
+                                    'нам не нужны никакие порталы, чтобы чувствовать друг друга.',
+                                    'обещаю: в следующую встречу я зачмокаю тебя и не отпущу ни на шаг.',
+                                    'ты всегда со мной — в наушниках, в мыслях и в сердце.'
+                                ]) + '\n\n' +
+                                pick([
+                                    'Очень сильно жду нашей встречи ✨',
+                                    'Мы в одной галактике, даже если на разных концах города.',
+                                    'Твой кот всегда на связи 🐾',
+                                    'Люблю тебя бесконечно сильно ❤️',
+                                    'Совсем скоро будем рядом, потерпи чуточку 🫂'
+                                ]);
+                        },
+                        120
+                    ))
+                },
+                smile: {
+                    emoji: '✨',
+                    title: 'Когда хочешь улыбнуться',
+                    deck: new ShuffleDeck(buildUniquePool(
+                        [
+                            'Официальное напоминание от C-2411: у тебя самая красивая улыбка во всей галактике.',
+                            'Если бы за милоту выдавали нобелевскую премию, тебя бы забанили за читерство.',
+                            'Срочная новость: сегодня снова подтверждено, что Катенька — самый уютный человек на планете.'
+                        ],
+                        function () {
+                            return pick(['Факт дня для ', 'Секретное досье на ', 'Напоминание от Лёши для ', 'Экстренный выпуск для ', 'Вердикт C-2411 для ']) +
+                                pick(['котёночка: ', 'моей мяурмессы: ', 'моей коти: ', 'Катеньки: ', 'самой милой девушки: ']) +
+                                pick([
+                                    'ты невероятно милая, даже когда вредничаешь.',
+                                    'твоя улыбка официально лечит плохое настроение за 2 секунды.',
+                                    'парные кулоны с мечом и сердцем выглядят на нас как чистая магия.',
+                                    'с тобой даже самые глупые тиктоки становятся шедевром.',
+                                    'уровень твоей очаровательности ломает все приборы Рика.',
+                                    'когда ты смеёшься, где-то в галактике зажигается новая звезда.',
+                                    'даже сонная ты выглядишь на 10 из 10.',
+                                    'твой смех — мой самый любимый саундтрек.',
+                                    'котики во всём мире завидуют тому, какая ты мягкая и уютная.'
+                                ]) + '\n\n' +
+                                pick([
+                                    'Улыбнись прямо сейчас — тебе очень идёт ✨',
+                                    'Мур-мяу, лови космический поцелуй 🐾',
+                                    'Ты чудо, знай это ❤️',
+                                    'Я влюблён в твою улыбку с первого дня 💫'
+                                ]);
+                        },
+                        120
+                    ))
+                }
+            };
+
+            const noteModal = document.getElementById('noteModal');
+            const modalEmoji = document.getElementById('modalEmoji');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const modalNextBtn = document.getElementById('modalNextBtn');
+            let activeCatKey = null;
+
+            function showNote(key) {
+                const cat = noteCategories[key];
+                if (!cat) return;
+                activeCatKey = key;
+                modalEmoji.textContent = cat.emoji;
+                modalTitle.textContent = cat.title;
+                modalBody.classList.remove('spring-in');
+                void modalBody.offsetWidth;
+                modalBody.textContent = cat.deck.next();
+                modalBody.classList.add('spring-in');
+                noteModal.classList.remove('hidden');
+                noteModal.classList.add('flex');
+            }
+
+            document.querySelectorAll('.open-note-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () { showNote(btn.dataset.cat); });
+            });
+            modalNextBtn.addEventListener('click', function () { if (activeCatKey) showNote(activeCatKey); });
+            modalCloseBtn.addEventListener('click', function () {
+                noteModal.classList.add('hidden');
+                noteModal.classList.remove('flex');
+            });
+            noteModal.addEventListener('click', function (e) {
+                if (e.target === noteModal) {
+                    noteModal.classList.add('hidden');
+                    noteModal.classList.remove('flex');
+                }
+            });
+
+            const complimentsDeck = new ShuffleDeck(buildUniquePool(
+                [
+                    'Потому что с тобой даже самый обычный серый день сразу становится тёплым.',
+                    'Потому что наши парные кулоны с мечом и сердцем идеально подходят именно нам.'
+                ],
+                function () {
+                    return pick(['Потому что ', 'А ещё потому что ', 'Я люблю, что ', 'В тебе особенное то, что ', 'Знай, Катенька: ']) +
+                        pick([
+                            'ты моя мяурмесса',
+                            'у тебя самый живой и настоящий смех',
+                            'рядом с тобой не нужно притворяться',
+                            'твой голос — лучший антистресс',
+                            'твои глаза невозможно не заметить в любой толпе',
+                            'ты умеешь искренне радоваться мелочам',
+                            'с тобой уютно просто молчать под музыку',
+                            'ты сильная, даже когда дома тяжело',
+                            'наши кошачьи прозвища подходят нам как родные',
+                            'ты остаёшься нежной, несмотря ни на что'
+                        ]) +
+                        pick([
+                            ' — и это бесценно.',
+                            ' во всём измерении C-2411.',
+                            ', мой любимый котёночек.',
+                            ' — как тёплый плед в декабре.',
+                            ' каждый день с 24 ноября.',
+                            ', котя, честно и без всякого пафоса.'
+                        ]);
+                },
+                500
+            ));
+
+            const compText = document.getElementById('compText');
+            document.getElementById('compNextBtn').addEventListener('click', function () {
+                compText.classList.remove('spring-in');
+                void compText.offsetWidth;
+                compText.textContent = complimentsDeck.next();
+                compText.classList.add('spring-in');
+            });
+
+            const dimPrefixes = ['C', 'K', 'M', 'A', 'Z', 'L', 'V', 'S', 'E', 'N', 'R'];
+            const dimPlaces = [
+                'Тёплая комната с гирляндами', 'Ночная прогулка под снегом', 'Крыша с видом на сияние',
+                'Планета сонных котиков', 'Кинозал на двоих', 'Домик в зимнем лесу',
+                'Станция с видом на Сатурн', 'Океанариум после закрытия', 'Чердак с проектором',
+                'Крепость Меча и Сердца', 'Мир без запретов и криков', 'Облако тишины и покоя'
+            ];
+            const dimBadges = ['Уют', 'Ночь', 'Котики', 'Космос', 'Тепло', 'Свобода', 'Кино', 'Звёзды'];
+            const dimDescs = [
+                'Вокруг тихо падает снег, никто не торопит и не повышает голос.',
+                'Один наушник на двоих, играет «Я и твой кот», а время остановилось.',
+                'Здесь нет ни одной ссоры — только тёплый свет, смех и спокойствие.',
+                'Можно просто лежать рядом, смотреть на звёзды и ничего не решать.'
+            ];
+            const dimItems = ['две кружки какао', 'парные кулоны', 'тёплый плед', 'любимые наушники', 'термос с чаем', 'только объятия'];
+
+            const dimensionsList = [];
+            const dimSet = new Set();
+            let dGuard = 0;
+            while (dimensionsList.length < 400 && dGuard < 2500) {
+                const place = pick(dimPlaces);
+                const desc = pick(dimDescs);
+                const item = pick(dimItems);
+                const key = place + '|' + desc + '|' + item;
+                if (!dimSet.has(key)) {
+                    dimSet.add(key);
+                    dimensionsList.push({
+                        code: pick(dimPrefixes) + '-' + (Math.floor(Math.random() * 900) + 100),
+                        badge: pick(dimBadges),
+                        title: place,
+                        desc: desc,
+                        item: item
+                    });
+                }
+                dGuard++;
+            }
+            const dimensionsDeck = new ShuffleDeck(dimensionsList);
+
+            const dimCode = document.getElementById('dimCode');
+            const dimBadge = document.getElementById('dimBadge');
+            const dimTitle = document.getElementById('dimTitle');
+            const dimDesc = document.getElementById('dimDesc');
+            const dimItemWrap = document.getElementById('dimItemWrap');
+            const dimItem = document.getElementById('dimItem');
+            const dimCard = document.getElementById('dimCard');
+
+            document.getElementById('portalBtn').addEventListener('click', function (e) {
+                const d = dimensionsDeck.next();
+                dimCode.textContent = 'ИЗМЕРЕНИЕ ' + d.code;
+                dimBadge.textContent = d.badge;
+                dimBadge.classList.remove('hidden');
+                dimTitle.textContent = d.title;
+                dimDesc.textContent = d.desc;
+                dimItem.textContent = d.item;
+                dimItemWrap.classList.remove('hidden');
+                dimCard.classList.remove('spring-in');
+                void dimCard.offsetWidth;
+                dimCard.classList.add('spring-in');
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🌀', '✨', '💚', '⭐', '🌌'], 12);
+            });
+
+            const meeseeksDeck = new ShuffleDeck(buildUniquePool(
+                [
+                    'Я Мистер Мисикс! Задание принято: заварить Катеньке вкусный чай, укутать в плед и никуда не отпускать!',
+                    'Оу йес, кэп! Лёша обязан обнять котёночка минимум на 10 минут без пауз и лишних вопросов!'
+                ],
+                function () {
+                    return pick(['Я Мистер Мисикс! Посмотри на меня:', 'Пффф, легко! Задание для Лёши:', 'Оу йес! Выполняю прямо сейчас:', 'Сигнал принят! Цель №1:']) + ' ' +
+                        pick([
+                            'обнимать без остановки и просто молчать в тишине',
+                            'принести гору любимых вкусняшек и тёплый чай',
+                            'смотреть вместе любимые мультики под одним пледом',
+                            'греть твои замёрзшие руки своими ладонями',
+                            'защищать тебя от любых плохих дней и чужих криков',
+                            'называть тебя котёночком и мяурмессой весь вечер подряд',
+                            'гладить по волосам, пока вся усталость не растворится'
+                        ]) + ' — ' +
+                        pick(['Вухуу!', 'Миссия выполнима на 100%!', 'Одобрено Цитаделью Лёши и Кати!', 'Сделано с теплом ✨']);
+                },
+                250
+            ));
+
+            const meeseeksText = document.getElementById('meeseeksText');
+            document.getElementById('meeseeksBtn').addEventListener('click', function (e) {
+                meeseeksText.classList.remove('spring-in');
+                void meeseeksText.offsetWidth;
+                meeseeksText.textContent = meeseeksDeck.next();
+                meeseeksText.classList.add('spring-in');
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🟦', '✨', '💙', '🌀'], 10);
+            });
+
+            const tvNames = ['КАНАЛ C-2411', 'КОТ-ТВ', 'МЕЖГАЛАКТИЧЕСКИЙ УЮТ', 'НОВОСТИ ОБНИМАШЕК', 'НОЧНОЙ ЭФИР ЛЁШИ И КАТИ', 'КОСМОС-ФМ'];
+            const tvShows = ['«Я и твой кот» в прямом эфире', 'Погода для двоих под пледом', 'Секреты идеального какао', 'Охотники за плохим настроением', 'Ток-шоу «Нам просто хорошо»', 'Репортаж с планеты сонных котиков'];
+            const tvPlots = [
+                'Синоптики передают 100% вероятность тёплых объятий и ноль процентов криков.',
+                'Шеф-повар Лёша готовит идеальный вечерний чай специально для мяурмессы.',
+                'Главное событие дня: парные кулоны с мечом и сердцем снова засветились от синхронности.',
+                'Учёные выяснили, что улыбка Катеньки заряжает портальную пушку на 1000%.',
+                'Прямое включение: двое в наушниках слушают «Я и твой кот» под падающим снегом.',
+                'Экстренный выпуск: уровень милоты в комнате превысил все допустимые нормы галактики.'
+            ];
+            const tvRatings = ['★ Рекомендуем вдвоём', '★ Хит C-2411', '★ Очень уютно', '★ Выбор котёночка'];
+
+            const tvList = [];
+            const tvSet = new Set();
+            let tvGuard = 0;
+            while (tvList.length < 250 && tvGuard < 2000) {
+                const channel = pick(tvNames);
+                const show = pick(tvShows);
+                const desc = pick(tvPlots);
+                const key = channel + '|' + show + '|' + desc;
+                if (!tvSet.has(key)) {
+                    tvSet.add(key);
+                    tvList.push({ channel: channel, show: show, desc: desc + ' (' + pick(tvRatings) + ')' });
+                }
+                tvGuard++;
+            }
+            const tvDeck = new ShuffleDeck(tvList);
+            const tvScreen = document.getElementById('tvScreen');
+            const tvChannel = document.getElementById('tvChannel');
+            const tvShow = document.getElementById('tvShow');
+            const tvDesc = document.getElementById('tvDesc');
+
+            document.getElementById('tvNextBtn').addEventListener('click', function () {
+                const ch = tvDeck.next();
+                tvScreen.classList.remove('tv-flicker');
+                void tvScreen.offsetWidth;
+                tvScreen.classList.add('tv-flicker');
+                tvChannel.textContent = ch.channel;
+                tvShow.textContent = ch.show;
+                tvDesc.textContent = ch.desc;
+            });
+
+            const scanDeck = new ShuffleDeck(buildUniquePool(
+                [
+                    'Синхронизация 100% • Резонанс C-2411: стабильно высокий • Вердикт: Катенька + Лёша навсегда в одной команде.',
+                    'Связь: неразрывная • Сигнал «Меч & Сердце»: подтверждён • Комментарий Лёши: я всегда на твоей стороне, котёночек.'
+                ],
+                function () {
+                    return 'Связь: ' + pick(['99.9%', '100%', '∞ (зашкаливает)', 'максимальная']) +
+                        ' • Резонанс: ' + pick(['кристально чистый', 'тёплый и ровный', 'идеальный для двоих', 'неуязвимый для ссор']) +
+                        ' • Лёша: ' + pick([
+                            'мы в одной галактике, даже если в разных концах города.',
+                            'твоя улыбка — мой главный артефакт в C-2411.',
+                            'с 24 ноября 2026 года ты мой самый родной человек.'
+                        ]);
+                },
+                180
+            ));
+
+            const scanBeam = document.getElementById('scanBeam');
+            const scanCode = document.getElementById('scanCode');
+            const scanResult = document.getElementById('scanResult');
+            const scanBtn = document.getElementById('scanBtn');
+            let scanning = false;
+
+            scanBtn.addEventListener('click', function () {
+                if (scanning) return;
+                scanning = true;
+                scanBeam.classList.remove('hidden');
+                scanCode.textContent = 'СКАНИРОВАНИЕ СИГНАЛА…';
+                scanResult.textContent = 'Проверяем квантовую связь «Меч & Сердце»…';
+                setTimeout(function () {
+                    scanBeam.classList.add('hidden');
+                    scanCode.textContent = 'ПОДТВЕРЖДЕНО • C-2411';
+                    scanResult.classList.remove('spring-in');
+                    void scanResult.offsetWidth;
+                    scanResult.textContent = scanDeck.next();
+                    scanResult.classList.add('spring-in');
+                    const rect = scanBtn.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top, ['⚔️', '❤️', '💚', '✨'], 12);
+                    scanning = false;
+                }, 950);
+            });
+
+            const signalDeck = new ShuffleDeck(buildUniquePool(
+                [
+                    'Мы уже сидим рядом, смеёмся над тем, как тяжело было дождаться этого дня, и просто не отпускаем друг друга.',
+                    'Ты снова в моих объятиях, в наушниках играет «Я и твой кот», а весь декабрьский холод остался далеко за окном.'
+                ],
+                function () {
+                    return pick(['Вечер в будущем: ', 'Сообщение из завтра: ', 'Голос через портал: ']) +
+                        pick([
+                            'мы вдвоём под одним пледом',
+                            'ты смеёшься, пряча нос в мой свитер',
+                            'мы едим вкусняшки и смотрим твой любимый мультфильм',
+                            'мы гуляем без спешки и держимся за руки',
+                            'я наконец-то зачмокал тебя и не отпускаю'
+                        ]) + ' — ' +
+                        pick([
+                            'и все сегодняшние препятствия уже кажутся маленькой историей.',
+                            'время снова остановилось только для нас.',
+                            'этот момент уже ждёт нас совсем рядом.'
+                        ]);
+                },
+                220
+            ));
+
+            const signalMeta = document.getElementById('signalMeta');
+            const signalText = document.getElementById('signalText');
+            document.getElementById('signalBtn').addEventListener('click', function (e) {
+                signalMeta.textContent = 'СИГНАЛ • ИЗ БУДУЩЕГО • C-2411';
+                signalText.classList.remove('spring-in');
+                void signalText.offsetWidth;
+                signalText.textContent = signalDeck.next();
+                signalText.classList.add('spring-in');
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['📡', '💚', '✨', '🌀'], 9);
+            });
+
+            const coincDeck = new ShuffleDeck(buildUniquePool(
+                [
+                    'Из миллиардов людей и десятков случайных переписок мы нашли именно друг друга — и это моё любимое совпадение.',
+                    '24 ноября 2026 года сошлись все звёзды, чтобы у нас появилась своя маленькая вселенная C-2411.'
+                ],
+                function () {
+                    return pick(['Запись архива: ', 'Квантовый факт: ', 'Случайность, в которую я верю: ']) +
+                        pick([
+                            'наши любимые песни звучат как саундтрек к одному фильму',
+                            'мы оба чувствуем настроение друг друга даже по одному сообщению',
+                            'из всех шуток мира нас смешит одно и то же',
+                            'именно ты понимаешь меня без лишних объяснений',
+                            'даже в самый тяжелый день одно твоё «коть» всё меняет'
+                        ]) +
+                        pick([
+                            ' — значит, мы точно из одного измерения.',
+                            ' — и я ни за что бы не поменял эту ветку времени.',
+                            ' — привет, моя мяурмесса.',
+                            ' — спасибо тебе за это, котёночек.'
+                        ]);
+                },
+                200
+            ));
+
+            const coincText = document.getElementById('coincText');
+            document.getElementById('coincBtn').addEventListener('click', function (e) {
+                coincText.classList.remove('spring-in');
+                void coincText.offsetWidth;
+                coincText.textContent = coincDeck.next();
+                coincText.classList.add('spring-in');
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['📓', '✦', '💜', '✨'], 8);
+            });
+
+            const loveStages = [
+                { badge: '100%', width: '28%', msg: 'Нормальный минимум для моего котёночка!' },
+                { badge: '250%', width: '48%', msg: 'Шкала уже греется — портал реагирует!' },
+                { badge: '500%', width: '68%', msg: 'Внимание! Перегрузка нежности в измерении C-2411!' },
+                { badge: '9999%', width: '88%', msg: 'Приборы Рика сломались от количества любви!' },
+                { badge: '∞', width: '100%', msg: '∞ Бесконечность — и это только начало, мяурмесса ❤️' }
+            ];
+            let loveIdx = 0;
+            const loveMeterBadge = document.getElementById('loveMeterBadge');
+            const loveMeterBar = document.getElementById('loveMeterBar');
+            const loveMeterMsg = document.getElementById('loveMeterMsg');
+            document.getElementById('loveMeterBtn').addEventListener('click', function (e) {
+                const st = loveStages[loveIdx];
+                loveMeterBadge.textContent = st.badge;
+                loveMeterBar.style.width = st.width;
+                loveMeterMsg.classList.remove('spring-in');
+                void loveMeterMsg.offsetWidth;
+                loveMeterMsg.textContent = st.msg;
+                loveMeterMsg.classList.add('spring-in');
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['❤️', '∞', '💚', '✨'], 10);
+                loveIdx = (loveIdx + 1) % loveStages.length;
+            });
+
+            document.querySelectorAll('.coupon-btn').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    const isActive = btn.classList.toggle('coupon-activated');
+                    const statusEl = btn.querySelector('.coupon-status');
+                    if (statusEl) {
+                        statusEl.textContent = isActive ? 'активировано ✓' : 'нажми';
+                    }
+                    if (isActive) {
+                        const rect = btn.getBoundingClientRect();
+                        spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🎟️', '❤️', '✨', '💚', '🐾'], 14);
+                        showToast('Сделай скрин и пришли Лёше ❤️');
+                    }
+                });
+            });
+
+            const breathOrb = document.getElementById('breathOrb');
+            const breathPhase = document.getElementById('breathPhase');
+            const breathTimer = document.getElementById('breathTimer');
+            const breathToggleBtn = document.getElementById('breathToggleBtn');
+            const breathBtnLabel = document.getElementById('breathBtnLabel');
+            const nightPhraseEl = document.getElementById('nightPhrase');
+
+            const nightPhrasesDeck = new ShuffleDeck([
+                'Ты сегодня умничка. Можно просто закрыть глаза и отдохнуть.',
+                'Весь шум за дверью тебя сейчас не касается. Тут только покой.',
+                'Я рядом с тобой в этом измерении, даже когда мы спим.',
+                'Вдох — отпускаем напряжение. Выдох — оставляем только тепло.',
+                'Не думай о завтра. Просто позволь себе спокойно поспать, котёночек.',
+                'Пусть тебе приснится самый уютный мир, где мы вдвоём.',
+                'Всё хорошо, мяурмесса. Ты в безопасности.',
+                'Дыши медленно. Никуда не нужно спешить.',
+                'Представь, что ты укутана в самый мягкий плед на планете.',
+                'Звёзды светят тихо, и вся вселенная C-2411 бережёт твой сон.',
+                'Отпусти все мысли, которые мешали тебе днём.',
+                'Ты не обязана решать всё прямо сейчас — просто отдохни.',
+                'Мысленно держу тебя за руку и поглаживаю по волосам.',
+                'Твои плечи расслабляются, дыхание становится ровным и глубоким.',
+                'Пусть эта ночь заберёт всю усталость и оставит только нежность.',
+                'Катенька, ты заслуживаешь самого спокойного и сладкого сна.',
+                'Слушай тишину — она сейчас работает только на тебя.',
+                'Никаких будильников в этом моменте, только мягкий покой.',
+                'Спи сладко, моя котя. Я рядом в каждом твоём сне.',
+                'Вдох — чистый космос. Выдох — всё лишнее улетает в портал.'
+            ]);
+
+            let breathingActive = false, breathTimeout = null, phraseInterval = null, pIdx = 0;
+            const phases = [
+                { label: 'Вдох', sub: '4 сек', cls: 'breath-inhale' },
+                { label: 'Задержка', sub: '4 сек', cls: 'breath-hold' },
+                { label: 'Выдох', sub: '4 сек', cls: 'breath-exhale' }
+            ];
+
+            function runBreathStep() {
+                if (!breathingActive) return;
+                const p = phases[pIdx];
+                breathOrb.classList.remove('breath-inhale', 'breath-hold', 'breath-exhale');
+                breathOrb.classList.add(p.cls);
+                breathPhase.textContent = p.label;
+                breathTimer.textContent = p.sub;
+                pIdx = (pIdx + 1) % phases.length;
+                breathTimeout = setTimeout(runBreathStep, 4000);
+            }
+
+            breathToggleBtn.addEventListener('click', function () {
+                breathingActive = !breathingActive;
+                if (breathingActive) {
+                    breathBtnLabel.textContent = 'Остановить дыхание';
+                    pIdx = 0;
+                    runBreathStep();
+                    phraseInterval = setInterval(function () {
+                        nightPhraseEl.style.opacity = '0';
+                        setTimeout(function () {
+                            nightPhraseEl.textContent = nightPhrasesDeck.next();
+                            nightPhraseEl.style.opacity = '1';
+                        }, 450);
+                    }, 8000);
+                } else {
+                    clearTimeout(breathTimeout);
+                    clearInterval(phraseInterval);
+                    breathOrb.classList.remove('breath-inhale', 'breath-hold', 'breath-exhale');
+                    breathPhase.textContent = 'Готова?';
+                    breathTimer.textContent = '4 • 4 • 4';
+                    breathBtnLabel.textContent = 'Начать дыхание 4–4–4';
+                }
+            });
+
+            const arcadeArea = document.getElementById('arcadeArea');
+            const arcadeHint = document.getElementById('arcadeHint');
+            const arcadeCaption = document.getElementById('arcadeCaption');
+            const arcadeToggleBtn = document.getElementById('arcadeToggleBtn');
+            const arcadeIcons = ['🌀', '💚', '🐾', '❤️', '🐱', '✨', '🌌'];
+            const arcadePhrasesDeck = new ShuffleDeck([
+                'Поймала! +100 к уюту ✨',
+                'Мур-мяу, отличная реакция 🐾',
+                'Этот портал ведёт прямо к обнимашкам!',
+                'Ты лучшая во всём измерении C-2411 💚',
+                'Ещё один заряд тепла для Катеньки!',
+                'Выдыхай и улыбайся ❤️',
+                'Хлоп! И грусти стало чуточку меньше 💫',
+                'Прямо в цель, котёночек! 🎯',
+                'Лёша одобряет такую ловкость 😎',
+                'Этот котик передаёт тебе привет 🐱',
+                'Портал заряжен на максимум нежности! 🌀',
+                'Бум! +1000 к хорошему настроению 💥',
+                'Какая же ты классная, мяурмесса! 🥰',
+                'Лови ещё один космический поцелуй 💋',
+                'Никакого стресса, только залипательный дзен ✨',
+                'Ой, ты поймала моё сердечко! ❤️',
+                'Синхронизация «Меч & Сердце» на пике! ⚔️',
+                'Отдыхай, коть, ты всё делаешь идеально 🤍'
+            ]);
+            let arcadeRunning = false, arcadeTimer = null;
+
+            function spawnArcadeTarget() {
+                if (!arcadeRunning) return;
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.className = 'arcade-target text-3xl leading-none p-1';
+                el.textContent = pick(arcadeIcons);
+                el.style.left = (Math.random() * 76 + 12) + '%';
+                el.style.top = (Math.random() * 68 + 16) + '%';
+                arcadeArea.appendChild(el);
+                requestAnimationFrame(function () { el.classList.add('show'); });
+
+                const lifeTimer = setTimeout(function () {
+                    if (el.parentNode) {
+                        el.style.opacity = '0';
+                        setTimeout(function () { el.remove(); }, 250);
+                    }
+                }, 2600);
+
+                el.addEventListener('click', function (e) {
+                    clearTimeout(lifeTimer);
+                    el.classList.add('pop');
+                    arcadeCaption.textContent = arcadePhrasesDeck.next();
+                    spawnBurst(e.clientX, e.clientY, ['✨', '💚', '❤️', '🐾'], 7);
+                    setTimeout(function () { el.remove(); }, 230);
+                });
+
+                arcadeTimer = setTimeout(spawnArcadeTarget, Math.random() * 550 + 650);
+            }
+
+            arcadeToggleBtn.addEventListener('click', function () {
+                arcadeRunning = !arcadeRunning;
+                if (arcadeRunning) {
+                    arcadeHint.classList.add('hidden');
+                    arcadeToggleBtn.textContent = 'Пауза';
+                    arcadeCaption.textContent = 'Нажимай на порталы и котиков!';
+                    spawnArcadeTarget();
+                } else {
+                    clearTimeout(arcadeTimer);
+                    arcadeToggleBtn.textContent = 'Запустить';
+                    arcadeArea.querySelectorAll('.arcade-target').forEach(function (n) { n.remove(); });
+                    arcadeHint.classList.remove('hidden');
+                    arcadeCaption.textContent = 'Пауза. Отдыхай ✨';
+                }
+            });
+
+            const hugDeck = new ShuffleDeck(buildUniquePool(
+                ['Обнял тебя крепко-крепко, коть 🤍', 'Лёша рядом, даже через экран'],
+                function () {
+                    return pick(['Обнял тебя крепко-крепко,', 'Лови тёплую обнимашку,', 'Держу тебя за руку,', 'Мысленно укутал тебя в плед,']) + ' ' +
+                        pick(['котёночек', 'котя', 'мяурмесса', 'Катенька', 'моя коть']) + ' ' +
+                        pick(['🤍', '✨', '❤️', '🐾', '🌀', '💚']);
+                },
+                200
+            ));
+
+            const hugBtn = document.getElementById('hugBtn');
+            hugBtn.addEventListener('click', function (e) {
+                const rect = hugBtn.getBoundingClientRect();
+                spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2, ['❤️', '✨', '🐾', '💚', '⭐', '💖', '🌀'], 18);
+                showToast(hugDeck.next());
+            });
+        })();
+    </script>
+</body>
+</html>
