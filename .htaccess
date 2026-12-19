@@ -1,0 +1,27 @@
+
+RewriteEngine On
+
+# Принудительный редирект на HTTPS (чтобы не блокировалось в Telegram и браузерах)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Правильные MIME-типы для манифеста и медиа
+AddType application/manifest+json .json
+AddType audio/mpeg .mp3
+AddType image/jpeg .jpg
+
+# Кэширование фото и музыки (чтобы не грузились заново каждый раз)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType audio/mpeg "access plus 1 month"
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# Сжатие текстовых файлов для быстрой загрузки на телефоне
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/manifest+json
+</IfModule>
