@@ -1048,6 +1048,83 @@
         .thin-scroll::-webkit-scrollbar-track { background: transparent; }
         .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
 
+
+        /* Созвездие C-2411 */
+        .const-wrap {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.14), transparent 55%),
+                radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.16), transparent 55%),
+                rgba(5, 8, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            overflow: hidden;
+        }
+        .const-svg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .const-line {
+            stroke: rgba(110, 231, 183, 0.22);
+            stroke-width: 1.5;
+            stroke-dasharray: 4 5;
+            transition: stroke 0.4s ease, stroke-width 0.4s ease, opacity 0.4s ease;
+        }
+        .const-line.lit {
+            stroke: #6ee7b7;
+            stroke-width: 2.2;
+            stroke-dasharray: none;
+            filter: drop-shadow(0 0 6px rgba(110, 231, 183, 0.85));
+        }
+        .const-node {
+            cursor: pointer;
+        }
+        .const-node .const-glow {
+            fill: rgba(110, 231, 183, 0.16);
+            transition: r 0.3s ease, fill 0.3s ease;
+        }
+        .const-node .const-core {
+            fill: #94a3b8;
+            transition: fill 0.3s ease, r 0.3s ease;
+        }
+        .const-node.lit .const-glow {
+            fill: rgba(244, 114, 182, 0.30);
+        }
+        .const-node.lit .const-core {
+            fill: #f9a8d4;
+            filter: drop-shadow(0 0 8px rgba(249, 168, 212, 0.95));
+        }
+        .const-node text {
+            fill: rgba(226, 232, 240, 0.72);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            text-anchor: middle;
+            pointer-events: none;
+            user-select: none;
+        }
+        .const-node.lit text {
+            fill: #ffffff;
+            font-weight: 600;
+        }
+        .const-caption {
+            min-height: 54px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
         footer {
             text-align: center;
             font-size: 11.5px;
@@ -1105,6 +1182,31 @@
                 </p>
             </div>
         </header>
+
+        <!-- Созвездие C-2411 -->
+        <section id="c2411Constellation" class="liquid-card">
+            <div class="sec-head">
+                <div>
+                    <span class="font-mono-tech sec-eyebrow">Интерактивная карта • 6 звёзд</span>
+                    <h3 class="font-display sec-title">Созвездие C-2411</h3>
+                    <p class="sec-sub">Нажимай на звёзды по очереди, чтобы соединить линии</p>
+                </div>
+                <span class="sec-icon" aria-hidden="true">✨</span>
+            </div>
+
+            <div class="const-wrap">
+                <svg id="constSvg" class="const-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+
+            <div class="const-caption">
+                <span id="constText">Нажми на любую звезду, чтобы зажечь первую точку нашей карты</span>
+            </div>
+
+            <div class="sp-bar">
+                <span>Открыто звёзд: <strong id="constCount" class="font-mono-tech text-emerald">0/6</strong></span>
+                <button id="constResetBtn" type="button" class="font-mono-tech" style="font-size:11px;color:#94a3b8;cursor:pointer;">сбросить</button>
+            </div>
+        </section>
 
         <!-- Секретный груз / Спойлер-интерактив -->
         <section id="c2411Spoiler" class="liquid-card">
@@ -1706,6 +1808,109 @@
             }
             tickTimers();
             setInterval(tickTimers, 1000);
+
+
+            // Созвездие C-2411
+            const constStars = [
+                { id: 0, x: 52,  y: 148, label: '24.11', text: '24 ноября 2026 — точка, с которой началась наша вселенная C-2411.' },
+                { id: 1, x: 108, y: 78,  label: 'Кот',   text: '«Я и твой кот» — наш личный саундтрек для вечеров в наушниках.' },
+                { id: 2, x: 180, y: 122, label: 'Мемы',  text: 'Сотни глупых тиктоков и мемов, которые сразу хочется скинуть тебе.' },
+                { id: 3, x: 242, y: 60,  label: 'Рик',   text: 'Измерение, где портал всегда открыт именно для нас двоих.' },
+                { id: 4, x: 306, y: 112, label: 'Чай',   text: 'Тёплый чай, плед и тишина, когда вокруг слишком шумно.' },
+                { id: 5, x: 266, y: 174, label: '26.12', text: 'Момент встречи и 7 розовых конвертов, которые ждут тебя ❤️' }
+            ];
+            const constSvg = document.getElementById('constSvg');
+            const constText = document.getElementById('constText');
+            const constCount = document.getElementById('constCount');
+            const constResetBtn = document.getElementById('constResetBtn');
+            const CONST_KEY = 'c2411_const_lit';
+            let litStars;
+            try {
+                const raw = JSON.parse(localStorage.getItem(CONST_KEY) || '[]');
+                litStars = new Set(Array.isArray(raw) ? raw : []);
+            } catch (_) {
+                litStars = new Set();
+            }
+
+            function renderConstellation() {
+                if (!constSvg) return;
+                const SVG_NS = 'http://www.w3.org/2000/svg';
+                constSvg.innerHTML = '';
+
+                // Линии между соседними звёздами
+                for (let i = 0; i < constStars.length - 1; i++) {
+                    const a = constStars[i];
+                    const b = constStars[i + 1];
+                    const line = document.createElementNS(SVG_NS, 'line');
+                    line.setAttribute('x1', a.x);
+                    line.setAttribute('y1', a.y);
+                    line.setAttribute('x2', b.x);
+                    line.setAttribute('y2', b.y);
+                    line.setAttribute('class', 'const-line' + (litStars.has(a.id) && litStars.has(b.id) ? ' lit' : ''));
+                    constSvg.appendChild(line);
+                }
+
+                // Узлы-звёзды
+                constStars.forEach(function (s) {
+                    const g = document.createElementNS(SVG_NS, 'g');
+                    g.setAttribute('class', 'const-node' + (litStars.has(s.id) ? ' lit' : ''));
+
+                    const glow = document.createElementNS(SVG_NS, 'circle');
+                    glow.setAttribute('cx', s.x);
+                    glow.setAttribute('cy', s.y);
+                    glow.setAttribute('r', litStars.has(s.id) ? '17' : '13');
+                    glow.setAttribute('class', 'const-glow');
+
+                    const core = document.createElementNS(SVG_NS, 'circle');
+                    core.setAttribute('cx', s.x);
+                    core.setAttribute('cy', s.y);
+                    core.setAttribute('r', litStars.has(s.id) ? '6.5' : '5');
+                    core.setAttribute('class', 'const-core');
+
+                    const txt = document.createElementNS(SVG_NS, 'text');
+                    txt.setAttribute('x', s.x);
+                    txt.setAttribute('y', s.y + (s.y > 150 ? -14 : 20));
+                    txt.textContent = s.label;
+
+                    g.appendChild(glow);
+                    g.appendChild(core);
+                    g.appendChild(txt);
+
+                    g.addEventListener('click', function (e) {
+                        const wasFull = litStars.size === constStars.length;
+                        litStars.add(s.id);
+                        localStorage.setItem(CONST_KEY, JSON.stringify(Array.from(litStars)));
+                        constText.textContent = s.text;
+                        renderConstellation();
+
+                        const ptX = e.clientX || window.innerWidth / 2;
+                        const ptY = e.clientY || window.innerHeight / 2;
+                        if (!wasFull && litStars.size === constStars.length) {
+                            spawnBurst(ptX, ptY, ['✨', '💖', '⭐', '🐾', '💚', '🌌'], 20);
+                            showToast('Созвездие C-2411 собрано полностью ✨');
+                        } else {
+                            spawnBurst(ptX, ptY, ['✨', '⭐', '💫'], 8);
+                        }
+                    });
+
+                    constSvg.appendChild(g);
+                });
+
+                constCount.textContent = litStars.size + '/' + constStars.length;
+                if (litStars.size === constStars.length) {
+                    constText.textContent = 'Все 6 звёзд соединены. Наше созвездие C-2411 горит целиком ❤️';
+                }
+            }
+
+            if (constResetBtn) {
+                constResetBtn.addEventListener('click', function () {
+                    litStars.clear();
+                    localStorage.removeItem(CONST_KEY);
+                    constText.textContent = 'Нажми на любую звезду, чтобы зажечь первую точку нашей карты';
+                    renderConstellation();
+                });
+            }
+            renderConstellation();
 
             // 7 розовых конвертов
             const spHints = [
