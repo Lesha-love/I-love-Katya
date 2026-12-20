@@ -723,29 +723,6 @@
         <section class="liquid-card p-5 space-y-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="font-display text-base font-bold text-white">Сканер резонанса C-2411</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Проверка синхронизации в измерении C-2411</p>
-                </div>
-                <span class="text-lg opacity-85" aria-hidden="true">⚔️</span>
-            </div>
-
-            <div class="relative rounded-2xl bg-white/[0.03] border border-white/[0.09] p-4 min-h-[96px] flex flex-col items-center justify-center text-center overflow-hidden gap-1.5">
-                <div id="scanBeam" class="scan-beam hidden"></div>
-                <span id="scanCode" class="font-mono-tech text-[11px] text-emerald-300 tracking-wider uppercase">ОЖИДАНИЕ СКАНИРОВАНИЯ</span>
-                <p id="scanResult" class="text-[13px] text-slate-200 leading-relaxed">
-                    Нажми на кнопку, чтобы проверить связь между нашими кулонами в измерении C-2411.
-                </p>
-            </div>
-
-            <button id="scanBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
-                <span>Запустить сканер</span>
-                <span class="text-emerald-300">❤️</span>
-            </button>
-        </section>
-
-        <section class="liquid-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
                     <h3 class="font-display text-base font-bold text-white">Сигнал из портала</h3>
                     <p class="text-[12px] text-slate-400 mt-0.5">СМС из нашего скорого будущего</p>
                 </div>
@@ -1825,49 +1802,7 @@
                 tvDesc.textContent = ch.desc;
             });
 
-            const scanDeck = new ShuffleDeck(buildUniquePool(
-                [
-                    'Синхронизация 100% • Резонанс C-2411: стабильно высокий • Вердикт: Катенька + Лёша навсегда в одной команде.',
-                    'Связь: неразрывная • Сигнал C-2411: подтверждён • Комментарий Лёши: я всегда на твоей стороне, котёночек.'
-                ],
-                function () {
-                    return 'Связь: ' + pick(['99.9%', '100%', '∞ (зашкаливает)', 'максимальная']) +
-                        ' • Резонанс: ' + pick(['кристально чистый', 'тёплый и ровный', 'идеальный для двоих', 'неуязвимый для ссор']) +
-                        ' • Лёша: ' + pick([
-                            'мы в одной галактике, даже если в разных концах города.',
-                            'твоя улыбка — мой главный артефакт в C-2411.',
-                            'с 24 ноября 2026 года ты мой самый родной человек.'
-                        ]);
-                },
-                180
-            ));
-
-            const scanBeam = document.getElementById('scanBeam');
-            const scanCode = document.getElementById('scanCode');
-            const scanResult = document.getElementById('scanResult');
-            const scanBtn = document.getElementById('scanBtn');
-            let scanning = false;
-
-            scanBtn.addEventListener('click', function () {
-                if (scanning) return;
-                scanning = true;
-                scanBeam.classList.remove('hidden');
-                scanCode.textContent = 'СКАНИРОВАНИЕ СИГНАЛА…';
-                scanResult.textContent = 'Проверяем квантовую связь в измерении C-2411…';
-                setTimeout(function () {
-                    scanBeam.classList.add('hidden');
-                    scanCode.textContent = 'ПОДТВЕРЖДЕНО • C-2411';
-                    scanResult.classList.remove('spring-in');
-                    void scanResult.offsetWidth;
-                    scanResult.textContent = scanDeck.next();
-                    scanResult.classList.add('spring-in');
-                    const rect = scanBtn.getBoundingClientRect();
-                    spawnBurst(rect.left + rect.width / 2, rect.top, ['⚔️', '❤️', '💚', '✨'], 12);
-                    scanning = false;
-                }, 950);
-            });
-
-            const signalDeck = new ShuffleDeck(buildUniquePool(
+const signalDeck = new ShuffleDeck(buildUniquePool(
                 [
                     'Мы уже сидим рядом, смеёмся над тем, как тяжело было дождаться этого дня, и просто не отпускаем друг друга.',
                     'Ты снова в моих объятиях, в наушниках играет «Я и твой кот», а весь декабрьский холод остался далеко за окном.'
