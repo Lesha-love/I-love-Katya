@@ -385,6 +385,93 @@
 
         .thin-scroll::-webkit-scrollbar { width: 4px; }
         .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+        .space-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.14;
+            background-image:
+                radial-gradient(rgba(167, 243, 208, 0.35) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
+            mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
+        }
+
+        .planet-ring {
+            position: fixed;
+            top: 8%;
+            right: -54px;
+            width: 156px;
+            height: 156px;
+            border-radius: 9999px;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at 32% 28%, rgba(167, 243, 208, 0.24), rgba(56, 189, 248, 0.11) 52%, rgba(15, 23, 42, 0.05) 75%, transparent 100%);
+            box-shadow: inset -14px -18px 28px rgba(5, 6, 12, 0.75), 0 0 36px rgba(52, 211, 153, 0.12);
+            transform: translate3d(0, 0, 0);
+            animation: planetFloat 26s ease-in-out infinite alternate;
+        }
+        .planet-ring::after {
+            content: '';
+            position: absolute;
+            left: -24%;
+            right: -24%;
+            top: 48%;
+            height: 22px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(167, 243, 208, 0.22);
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+        @keyframes planetFloat {
+            0% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+            100% { transform: translate3d(-12px, 18px, 0) rotate(3deg); }
+        }
+
+        .shooting-star {
+            position: fixed;
+            top: 14%;
+            left: 78%;
+            width: 110px;
+            height: 1.5px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(167,243,208,0.85), rgba(34,211,238,0.95));
+            transform: translate3d(0, 0, 0) rotate(-28deg);
+            animation: shootStreak 11s ease-in-out infinite;
+        }
+        @keyframes shootStreak {
+            0%, 86%, 100% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-28deg); }
+            88% { opacity: 0.9; }
+            94% { opacity: 0; transform: translate3d(-340px, 185px, 0) rotate(-28deg); }
+        }
+
+        .aurora-ribbon {
+            position: fixed;
+            left: -15%;
+            right: -15%;
+            top: -6%;
+            height: 180px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.22;
+            filter: blur(28px);
+            background: linear-gradient(90deg, transparent, rgba(74,222,128,0.28), rgba(34,211,238,0.22), rgba(167,139,250,0.28), transparent);
+            transform: translate3d(0, 0, 0);
+            animation: auroraShift 16s ease-in-out infinite alternate;
+        }
+        @keyframes auroraShift {
+            0% { transform: translate3d(-4%, 0, 0) skewX(-6deg); opacity: 0.16; }
+            100% { transform: translate3d(4%, 14px, 0) skewX(6deg); opacity: 0.28; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb, .planet-ring, .shooting-star, .aurora-ribbon { animation: none !important; }
+        }
+
         .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
     </style>
 </head>
@@ -394,6 +481,10 @@
     <div class="space-vignette"></div>
     <div class="ambient-orb w-56 h-56 bg-emerald-400/40 top-12 -left-16"></div>
     <div class="ambient-orb w-64 h-64 bg-violet-500/35 bottom-24 -right-20" style="animation-delay: -6s;"></div>
+    <div class="aurora-ribbon"></div>
+    <div class="space-grid"></div>
+    <div class="planet-ring"></div>
+    <div class="shooting-star"></div>
 
     <main class="relative z-10 w-full max-w-[480px] mx-auto px-4 pt-6 pb-28 flex flex-col gap-5">
 
@@ -875,15 +966,18 @@
                 gCanvas.height = gH * dpr;
                 gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                const starCount = Math.min(95, Math.floor((gW * gH) / 8500));
+                const starCount = Math.min(115, Math.floor((gW * gH) / 7600));
                 stars = Array.from({ length: starCount }, function () {
+                    const depth = Math.random() * 0.8 + 0.2;
                     return {
                         x: Math.random() * gW,
                         y: Math.random() * gH,
-                        r: Math.random() * 1.2 + 0.35,
-                        alpha: Math.random() * 0.6 + 0.2,
-                        speed: Math.random() * 0.015 + 0.005,
+                        r: (Math.random() * 1.35 + 0.3) * (0.7 + depth * 0.5),
+                        alpha: Math.random() * 0.62 + 0.18,
+                        speed: Math.random() * 0.016 + 0.005,
                         phase: Math.random() * Math.PI * 2,
+                        depth: depth,
+                        cross: Math.random() > 0.92,
                         tint: pick(['255,255,255', '186,230,253', '167,243,208', '221,214,254'])
                     };
                 });
@@ -918,13 +1012,26 @@
                 }
 
                 const t = performance.now() * 0.001;
+                const scrollShift = Math.min(60, (window.scrollY || 0) * 0.04);
                 for (let i = 0; i < stars.length; i++) {
                     const s = stars[i];
+                    const sy = (s.y - scrollShift * s.depth + gH) % gH;
                     const a = s.alpha * (0.55 + 0.45 * Math.sin(t * (1 + s.speed * 35) + s.phase));
                     gCtx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
                     gCtx.beginPath();
-                    gCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    gCtx.arc(s.x, sy, s.r, 0, Math.PI * 2);
                     gCtx.fill();
+                    if (s.cross && a > 0.42) {
+                        gCtx.strokeStyle = 'rgba(' + s.tint + ',' + (a * 0.55).toFixed(3) + ')';
+                        gCtx.lineWidth = 0.8;
+                        const arm = s.r * 3.2;
+                        gCtx.beginPath();
+                        gCtx.moveTo(s.x - arm, sy);
+                        gCtx.lineTo(s.x + arm, sy);
+                        gCtx.moveTo(s.x, sy - arm);
+                        gCtx.lineTo(s.x, sy + arm);
+                        gCtx.stroke();
+                    }
                 }
 
                 if (Math.random() < 0.004 && comets.length < 2) spawnComet();
@@ -1482,24 +1589,7 @@ document.querySelectorAll('.coupon-btn').forEach(function (btn) {
                     }
                 });
             });
-arcadeTimer = setTimeout(spawnArcadeTarget, Math.random() * 550 + 650);
-            }
 
-            arcadeToggleBtn.addEventListener('click', function () {
-                arcadeRunning = !arcadeRunning;
-                if (arcadeRunning) {
-                    arcadeHint.classList.add('hidden');
-                    arcadeToggleBtn.textContent = 'Пауза';
-                    arcadeCaption.textContent = 'Нажимай на порталы и котиков!';
-                    spawnArcadeTarget();
-                } else {
-                    clearTimeout(arcadeTimer);
-                    arcadeToggleBtn.textContent = 'Запустить';
-                    arcadeArea.querySelectorAll('.arcade-target').forEach(function (n) { n.remove(); });
-                    arcadeHint.classList.remove('hidden');
-                    arcadeCaption.textContent = 'Пауза. Отдыхай ✨';
-                }
-            });
 
             const hugDeck = new ShuffleDeck(buildUniquePool(
                 ['Обнял тебя крепко-крепко, коть 🤍', 'Лёша рядом, даже через экран'],
