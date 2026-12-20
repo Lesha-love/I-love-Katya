@@ -473,6 +473,58 @@
         }
 
         .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+
+        /* Спойлер-блок C-2411 */
+        .c2411-slot {
+            position: relative;
+            background: rgba(244, 114, 182, 0.06);
+            border: 1px solid rgba(244, 114, 182, 0.20);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+            user-select: none;
+        }
+        .c2411-slot:active { transform: scale(0.96); }
+        .c2411-slot.is-open {
+            background: rgba(52, 211, 153, 0.09);
+            border-color: rgba(52, 211, 153, 0.42);
+        }
+        .c2411-slot__hint {
+            display: block;
+            margin-top: 6px;
+            font-size: 11.5px;
+            line-height: 1.35;
+            color: #e2e8f0;
+            filter: blur(5px);
+            transition: filter 0.35s ease;
+        }
+        .c2411-slot.is-open .c2411-slot__hint {
+            filter: blur(0);
+        }
+        .c2411-scratch-box {
+            position: relative;
+            width: 100%;
+            height: 104px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(167, 139, 250, 0.18), rgba(52, 211, 153, 0.14));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+        }
+        .c2411-scratch-box canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: crosshair;
+        }
     </style>
 </head>
 <body class="selection:bg-emerald-400/30 selection:text-emerald-100">
@@ -531,6 +583,55 @@
                 </p>
             </div>
         </header>
+
+        <!-- НОВЫЙ БЛОК: Секретный груз / Спойлер-интерактив -->
+        <section id="c2411Spoiler" class="liquid-card p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="font-mono-tech text-[10.5px] uppercase tracking-wider text-emerald-300">Секретный груз • Миссия 26.12</span>
+                    <h3 class="font-display text-base font-bold text-white mt-0.5">7 розовых конвертов</h3>
+                    <p class="text-[12px] text-slate-400 mt-0.5">Портал откроется при встрече</p>
+                </div>
+                <span class="text-lg opacity-85" aria-hidden="true">🎁</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2">
+                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                    <span id="spDays" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
+                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">дней</span>
+                </div>
+                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                    <span id="spHours" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
+                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">часов</span>
+                </div>
+                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                    <span id="spMins" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
+                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">минут</span>
+                </div>
+                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                    <span id="spSecs" class="font-mono-tech text-lg font-semibold text-emerald-300 tabular-nums">00</span>
+                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">секунд</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[12px] text-slate-300">
+                <span>Попыток вскрытия: <strong id="spAttempts" class="font-mono-tech text-violet-300">0</strong></span>
+                <span class="font-mono-tech text-[11px] text-emerald-300/90">🔒 до встречи</span>
+            </div>
+
+            <div id="spGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+            <div class="space-y-2 pt-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-semibold text-white">Бонус-спойлер (сотри пальцем)</span>
+                    <button id="spResetScratch" type="button" class="text-[11px] font-mono-tech text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer">затереть</button>
+                </div>
+                <div class="c2411-scratch-box">
+                    <span class="text-[13px] font-semibold text-white select-none">Внутри точно будут котики, кое-что сладкое и частичка тепла для тебя ✨</span>
+                    <canvas id="spScratchCanvas"></canvas>
+                </div>
+            </div>
+        </section>
 
         <section id="playerCard" class="liquid-card p-5 flex flex-col gap-4">
             <div class="aurora-halo"></div>
@@ -1124,6 +1225,130 @@
             tickTimer();
             setInterval(tickTimer, 1000);
 
+            /* === ЛОГИКА СПОЙЛЕР-БЛОКА C-2411 === */
+            const SP_TARGET = new Date('2026-12-26T14:00:00').getTime();
+            const spDays = document.getElementById('spDays');
+            const spHours = document.getElementById('spHours');
+            const spMins = document.getElementById('spMins');
+            const spSecs = document.getElementById('spSecs');
+
+            function tickSpoilerTimer() {
+                const diff = Math.max(0, SP_TARGET - Date.now());
+                const total = Math.floor(diff / 1000);
+                spDays.textContent = pad2(Math.floor(total / 86400));
+                spHours.textContent = pad2(Math.floor((total % 86400) / 3600));
+                spMins.textContent = pad2(Math.floor((total % 3600) / 60));
+                spSecs.textContent = pad2(total % 60);
+            }
+            tickSpoilerTimer();
+            setInterval(tickSpoilerTimer, 1000);
+
+            const spHints = [
+                'Что-то тёплое, чтобы выдохнуть и согреться.',
+                'То, что можно расклеить везде, где хочется.',
+                'Утренний перезапуск в пакетике.',
+                'Маленький, металлический и вредный, как ты.',
+                'Вторая волна бодрости + ещё немного милоты.',
+                'Будет жить у тебя на пальце.',
+                'Главный босс. Мягкий, пушистый и сияющий.'
+            ];
+            const spReactions = [
+                'Рано, мяурмесса! Дождись выходных.',
+                'Не подглядывай, а то Рик закроет портал.',
+                'Терпение, осталось совсем чуть-чуть.',
+                'Доступ запрещён протоколом C-2411.',
+                'Ты уже пыталась… но я всё равно тебя люблю.',
+                'Главный секрет всё равно внутри конвертов!'
+            ];
+
+            const SP_ATTEMPTS_KEY = 'c2411_sp_attempts';
+            const SP_OPEN_KEY = 'c2411_sp_open';
+            let spAttempts = parseInt(localStorage.getItem(SP_ATTEMPTS_KEY) || '0', 10);
+            const spOpened = new Set(JSON.parse(localStorage.getItem(SP_OPEN_KEY) || '[]'));
+            const spAttemptsEl = document.getElementById('spAttempts');
+            const spGridEl = document.getElementById('spGrid');
+
+            spAttemptsEl.textContent = spAttempts;
+
+            spHints.forEach(function (hint, idx) {
+                const day = idx + 1;
+                const isOpen = spOpened.has(day);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'c2411-slot' + (isOpen ? ' is-open' : '') + (day === 7 ? ' col-span-2' : '');
+                btn.innerHTML =
+                    '<div class="flex items-center justify-between text-[11.5px] font-semibold text-pink-300">' +
+                    '<span>Конверт №' + day + '</span>' +
+                    '<span class="sp-lock">' + (isOpen ? '👀' : '🔒') + '</span>' +
+                    '</div>' +
+                    '<span class="c2411-slot__hint">' + hint + '</span>';
+
+                btn.addEventListener('click', function (e) {
+                    spAttempts += 1;
+                    spOpened.add(day);
+                    localStorage.setItem(SP_ATTEMPTS_KEY, String(spAttempts));
+                    localStorage.setItem(SP_OPEN_KEY, JSON.stringify(Array.from(spOpened)));
+                    spAttemptsEl.textContent = spAttempts;
+
+                    btn.classList.add('is-open');
+                    const lockEl = btn.querySelector('.sp-lock');
+                    if (lockEl) lockEl.textContent = '👀';
+
+                    const rect = btn.getBoundingClientRect();
+                    spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🔒', '👀', '✨', '🐾', '💗'], 10);
+                    showToast(pick(spReactions));
+                });
+
+                spGridEl.appendChild(btn);
+            });
+
+            // Скретч-слой на canvas
+            const spCanvas = document.getElementById('spScratchCanvas');
+            const spResetBtn = document.getElementById('spResetScratch');
+            if (spCanvas && spResetBtn) {
+                const spCtx = spCanvas.getContext('2d');
+                let spDrawing = false;
+
+                function paintScratch() {
+                    const rect = spCanvas.parentElement.getBoundingClientRect();
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    spCanvas.width = rect.width * dpr;
+                    spCanvas.height = rect.height * dpr;
+                    spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    spCtx.globalCompositeOperation = 'source-over';
+                    const grad = spCtx.createLinearGradient(0, 0, rect.width, rect.height);
+                    grad.addColorStop(0, '#334155');
+                    grad.addColorStop(1, '#1e293b');
+                    spCtx.fillStyle = grad;
+                    spCtx.fillRect(0, 0, rect.width, rect.height);
+
+                    spCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                    spCtx.font = '600 13px Inter, -apple-system, sans-serif';
+                    spCtx.textAlign = 'center';
+                    spCtx.textBaseline = 'middle';
+                    spCtx.fillText('Сотри пальцем, чтобы узнать спойлер', rect.width / 2, rect.height / 2);
+                }
+
+                function eraseScratch(e) {
+                    if (!spDrawing) return;
+                    const rect = spCanvas.getBoundingClientRect();
+                    const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+                    spCtx.globalCompositeOperation = 'destination-out';
+                    spCtx.beginPath();
+                    spCtx.arc(clientX - rect.left, clientY - rect.top, 22, 0, Math.PI * 2);
+                    spCtx.fill();
+                }
+
+                spCanvas.addEventListener('pointerdown', function (e) { spDrawing = true; eraseScratch(e); });
+                spCanvas.addEventListener('pointermove', eraseScratch);
+                window.addEventListener('pointerup', function () { spDrawing = false; });
+                spResetBtn.addEventListener('click', paintScratch);
+                window.addEventListener('resize', paintScratch);
+                paintScratch();
+            }
+
             const secretDateBtn = document.getElementById('secretDateBtn');
             const secretModal = document.getElementById('secretModal');
             const secretCloseBtn = document.getElementById('secretCloseBtn');
@@ -1575,7 +1800,8 @@
                 compText.textContent = complimentsDeck.next();
                 compText.classList.add('spring-in');
             });
-document.querySelectorAll('.coupon-btn').forEach(function (btn) {
+
+            document.querySelectorAll('.coupon-btn').forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                     const isActive = btn.classList.toggle('coupon-activated');
                     const statusEl = btn.querySelector('.coupon-status');
@@ -1589,7 +1815,6 @@ document.querySelectorAll('.coupon-btn').forEach(function (btn) {
                     }
                 });
             });
-
 
             const hugDeck = new ShuffleDeck(buildUniquePool(
                 ['Обнял тебя крепко-крепко, коть 🤍', 'Лёша рядом, даже через экран'],
