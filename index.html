@@ -527,144 +527,153 @@
             cursor: crosshair;
         }
 
-        /* Жёсткий автономный layout-фолбэк (чтобы сайт не ломался без Tailwind CDN) */
-        .max-w-\[480px\] { max-width: 480px; }
-        .max-w-\[448px\] { max-width: 448px; }
-        .max-w-\[420px\] { max-width: 420px; }
-        .max-w-\[400px\] { max-width: 400px; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .w-full { width: 100%; }
-        .flex { display: flex; }
-        .flex-col { flex-direction: column; }
-        .items-center { align-items: center; }
-        .items-start { align-items: flex-start; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
-        .gap-1 { gap: 4px; }
-        .gap-1\.5 { gap: 6px; }
-        .gap-2 { gap: 8px; }
-        .gap-2\.5 { gap: 10px; }
-        .gap-3 { gap: 12px; }
-        .gap-4 { gap: 16px; }
-        .gap-5 { gap: 20px; }
-        .grid { display: grid; }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .col-span-2 { grid-column: span 2 / span 2; }
-        .p-2 { padding: 8px; }
-        .p-3 { padding: 12px; }
-        .p-3\.5 { padding: 14px; }
-        .p-4 { padding: 16px; }
-        .p-5 { padding: 20px; }
-        .p-6 { padding: 24px; }
-        .px-3 { padding-left: 12px; padding-right: 12px; }
-        .px-3\.5 { padding-left: 14px; padding-right: 14px; }
-        .px-4 { padding-left: 16px; padding-right: 16px; }
-        .px-6 { padding-left: 24px; padding-right: 24px; }
-        .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
-        .py-2 { padding-top: 8px; padding-bottom: 8px; }
-        .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
-        .py-3 { padding-top: 12px; padding-bottom: 12px; }
-        .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
-        .pt-1 { padding-top: 4px; }
-        .pt-2 { padding-top: 8px; }
-        .pt-6 { padding-top: 24px; }
-        .pb-4 { padding-bottom: 16px; }
-        .pb-28 { padding-bottom: 112px; }
-        .mt-0\.5 { margin-top: 2px; }
-        .mt-1 { margin-top: 4px; }
-        .mt-2 { margin-top: 8px; }
-        .space-y-1 > * + * { margin-top: 4px; }
-        .space-y-2 > * + * { margin-top: 8px; }
-        .space-y-3 > * + * { margin-top: 12px; }
-        .space-y-4 > * + * { margin-top: 16px; }
-        .text-center { text-align: center; }
-        .text-left { text-align: left; }
-        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .rounded-xl { border-radius: 12px; }
-        .rounded-2xl { border-radius: 16px; }
-        .rounded-full { border-radius: 9999px; }
-        .relative { position: relative; }
-        .fixed { position: fixed; }
-        .inset-0 { inset: 0; }
-        .z-10 { z-index: 10; }
-        .z-40 { z-index: 40; }
-        .z-50 { z-index: 50; }
-        .modal-backdrop.hidden, #playlistDrawer.hidden, #audioFallback.hidden, .hidden:not(.flex) { display: none !important; }
-        .block { display: block; }
-        .text-white { color: #ffffff; }
-        .text-emerald-300 { color: #6ee7b7; }
-        .text-pink-300 { color: #f9a8d4; }
-        .text-violet-300 { color: #c4b5fd; }
-        .text-slate-300\/85 { color: rgba(203, 213, 225, 0.85); }
-        .text-slate-400 { color: #94a3b8; }
-        .text-slate-500 { color: #64748b; }
-        .tabular-nums { font-variant-numeric: tabular-nums; }
-        .uppercase { text-transform: uppercase; }
-        .tracking-wide { letter-spacing: 0.025em; }
-        .tracking-wider { letter-spacing: 0.05em; }
-        .cursor-pointer { cursor: pointer; }
-        .shrink-0 { flex-shrink: 0; }
-        .min-w-0 { min-width: 0; }
-        .aspect-square { aspect-ratio: 1 / 1; }
-        .object-cover { object-fit: cover; }
-        .pointer-events-none { pointer-events: none; }
-        .pointer-events-auto { pointer-events: auto; }
-        .bottom-4 { bottom: 16px; }
-        .left-0 { left: 0; }
-        .right-0 { right: 0; }
-        .bg-white { background-color: #ffffff; }
-        .text-\[\#05060c\] { color: #05060c; }
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .font-semibold { font-weight: 600; }
-        .font-medium { font-weight: 500; }
-        .text-xs { font-size: 12px; }
-        .text-sm { font-size: 14px; }
-        .text-lg { font-size: 18px; }
-        .text-xl { font-size: 20px; }
-        .text-3xl { font-size: 30px; }
-        .leading-tight { line-height: 1.25; }
-        .leading-snug { line-height: 1.375; }
-        .leading-relaxed { line-height: 1.625; }
-        .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
-        .text-transparent { color: transparent; }
-        .bg-gradient-to-b { background-image: linear-gradient(to bottom, #ffffff, rgba(203, 213, 225, 0.85)); }
-        .opacity-0 { opacity: 0; }
-        .opacity-100 { opacity: 1; }
-        .translate-y-2 { transform: translateY(8px); }
-        .translate-y-0 { transform: translateY(0); }
-        .transition-all { transition: all 0.25s ease; }
-        .transition-transform { transition: transform 0.25s ease; }
-        .duration-300 { transition-duration: 300ms; }
-        .max-h-\[88vh\] { max-height: 88vh; }
-        .max-h-\[240px\] { max-height: 240px; }
-        .overflow-y-auto { overflow-y: auto; }
-        .overflow-hidden { overflow: hidden; }
-        .whitespace-pre-line { white-space: pre-line; }
-        .break-all { word-break: break-all; }
-        .select-none { user-select: none; }
+        
 
 
+        /* === ФИНАЛЬНАЯ ЧИСТАЯ ВЁРСТКА (РАБОТАЕТ БЕЗ CDN) === */
+        main {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px 16px 136px 16px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+        section.liquid-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .grid-cols-4 {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+            width: 100%;
+        }
+        .grid-cols-2 {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            width: 100%;
+        }
+        #spGrid .col-span-2 {
+            grid-column: 1 / -1 !important;
+        }
+        .c2411-slot {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+            min-width: 0;
+        }
+        .c2411-slot > div:first-child {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+        }
+        .c2411-slot__hint {
+            margin-top: 0;
+            word-break: break-word;
+        }
+        /* Скретч-бокс: непрозрачный слой до стирания */
+        .c2411-scratch-box {
+            position: relative;
+            width: 100%;
+            height: 104px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #090d1a !important;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+        }
+        .c2411-scratch-box > span {
+            position: relative;
+            z-index: 1;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .c2411-scratch-box canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            touch-action: none;
+            cursor: crosshair;
+        }
+        /* Кнопки плеера — жёсткие размеры и иконки */
+        #playerCard button { flex-shrink: 0; }
+        #muteBtn {
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px !important;
+            border-radius: 9999px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #prevTrackBtn, #nextTrackBtn {
+            width: 42px !important;
+            height: 42px !important;
+            min-width: 42px !important;
+            border-radius: 9999px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #playPauseBtn {
+            width: 64px !important;
+            height: 64px !important;
+            min-width: 64px !important;
+            border-radius: 9999px !important;
+            background: #ffffff !important;
+            color: #05060c !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #playerCard svg:not(.hidden) {
+            display: block;
+            flex-shrink: 0;
+        }
+        #muteBtn svg, #prevTrackBtn svg, #nextTrackBtn svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        #playPauseBtn svg {
+            width: 28px !important;
+            height: 28px !important;
+        }
+        #volumeSlider {
+            width: 68px !important;
+            min-width: 68px !important;
+            flex-shrink: 0 !important;
+        }
+        .hidden { display: none !important; }
+        .modal-backdrop.flex, #noteModal.flex, #secretModal.flex, #lightboxModal.flex, #playlistDrawer.flex {
+            display: flex !important;
+        }
         #timerDays, #timerHours, #timerMinutes, #timerSeconds,
         #spDays, #spHours, #spMins, #spSecs {
             display: block;
             line-height: 1.15;
-        }
-        #c2411Spoiler .grid-cols-4,
-        header .grid-cols-4 {
-            display: grid !important;
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            gap: 8px !important;
-        }
-        #spGrid,
-        section .grid-cols-2 {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 10px !important;
-        }
-        #spGrid .col-span-2 {
-            grid-column: 1 / -1 !important;
         }
 
     </style>
@@ -1406,7 +1415,13 @@
             const SP_ATTEMPTS_KEY = 'c2411_sp_attempts';
             const SP_OPEN_KEY = 'c2411_sp_open';
             let spAttempts = parseInt(localStorage.getItem(SP_ATTEMPTS_KEY) || '0', 10);
-            const spOpened = new Set(JSON.parse(localStorage.getItem(SP_OPEN_KEY) || '[]'));
+            let spOpened;
+            try {
+                const parsed = JSON.parse(localStorage.getItem(SP_OPEN_KEY) || '[]');
+                spOpened = new Set(Array.isArray(parsed) ? parsed : []);
+            } catch (_) {
+                spOpened = new Set();
+            }
             const spAttemptsEl = document.getElementById('spAttempts');
             const spGridEl = document.getElementById('spGrid');
 
@@ -1459,9 +1474,13 @@
                     spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
                     spCtx.globalCompositeOperation = 'source-over';
+                    spCtx.globalAlpha = 1;
+                    spCtx.fillStyle = '#090d1a';
+                    spCtx.fillRect(0, 0, rect.width, rect.height);
                     const grad = spCtx.createLinearGradient(0, 0, rect.width, rect.height);
-                    grad.addColorStop(0, '#334155');
-                    grad.addColorStop(1, '#1e293b');
+                    grad.addColorStop(0, '#1e293b');
+                    grad.addColorStop(0.5, '#3b2f63');
+                    grad.addColorStop(1, '#0f172a');
                     spCtx.fillStyle = grad;
                     spCtx.fillRect(0, 0, rect.width, rect.height);
 
