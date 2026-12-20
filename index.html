@@ -22,7 +22,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lesha-love.github.io/I-love-Katya/og-image.jpg">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -56,6 +55,15 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        h1, h2, h3, h4, p { margin: 0; }
+        button, input {
+            font-family: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
         .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
         .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
@@ -74,8 +82,8 @@
             z-index: 1;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52, 211, 153, 0.10), transparent 60%),
-                radial-gradient(ellipse 65% 50% at 90% 80%, rgba(139, 92, 246, 0.12), transparent 60%),
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52, 211, 153, 0.11), transparent 60%),
+                radial-gradient(ellipse 65% 50% at 90% 80%, rgba(139, 92, 246, 0.13), transparent 60%),
                 radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 6, 12, 0.80) 100%);
         }
 
@@ -84,308 +92,27 @@
             border-radius: 9999px;
             pointer-events: none;
             z-index: 1;
-            filter: blur(40px);
+            filter: blur(44px);
             opacity: 0.28;
             transform: translate3d(0, 0, 0);
             will-change: transform;
             animation: orbDrift 18s ease-in-out infinite alternate;
         }
+        .orb-1 {
+            width: 224px; height: 224px;
+            background: rgba(52, 211, 153, 0.42);
+            top: 48px; left: -64px;
+        }
+        .orb-2 {
+            width: 256px; height: 256px;
+            background: rgba(139, 92, 246, 0.36);
+            bottom: 96px; right: -80px;
+            animation-delay: -6s;
+        }
         @keyframes orbDrift {
             0% { transform: translate3d(-16px, -12px, 0) scale(1); }
             100% { transform: translate3d(18px, 16px, 0) scale(1.12); }
         }
-
-        button, input { font-family: inherit; }
-        .liquid-card {
-            position: relative;
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.085) 0%,
-                rgba(255, 255, 255, 0.025) 55%,
-                rgba(139, 92, 246, 0.055) 100%
-            );
-            backdrop-filter: blur(18px) saturate(165%);
-            -webkit-backdrop-filter: blur(18px) saturate(165%);
-            border-radius: 28px;
-            box-shadow:
-                inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
-                inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
-                0 22px 44px -18px rgba(0, 0, 0, 0.78);
-            overflow: hidden;
-            transform: translate3d(0, 0, 0);
-            will-change: transform;
-        }
-
-        .liquid-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1px;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.38) 0%,
-                rgba(103, 232, 249, 0.26) 28%,
-                rgba(255, 255, 255, 0.06) 55%,
-                rgba(167, 139, 250, 0.24) 85%,
-                rgba(52, 211, 153, 0.22) 100%
-            );
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-
-        .liquid-pill {
-            position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: blur(18px) saturate(175%);
-            -webkit-backdrop-filter: blur(18px) saturate(175%);
-            border: 1px solid var(--glass-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
-        }
-
-        .liquid-tile {
-            position: relative;
-            background: rgba(255, 255, 255, 0.044);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .liquid-tile:hover {
-            background: rgba(255, 255, 255, 0.088);
-            border-color: rgba(103, 232, 249, 0.34);
-        }
-
-        .liquid-tile:active { transform: scale(0.96); }
-
-        @keyframes portalRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes portalRotateReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes eqWave {
-            0%, 100% { height: 4px; }
-            50% { height: 17px; }
-        }
-
-        .aurora-halo {
-            position: absolute;
-            inset: -24px;
-            background: conic-gradient(
-                from 0deg,
-                rgba(52, 211, 153, 0.16),
-                rgba(34, 211, 238, 0.14),
-                rgba(167, 139, 250, 0.18),
-                rgba(244, 114, 182, 0.14),
-                rgba(52, 211, 153, 0.16)
-            );
-            filter: blur(38px);
-            opacity: 0.45;
-            pointer-events: none;
-            z-index: 0;
-            will-change: transform, opacity;
-            animation: portalRotate 22s linear infinite;
-            animation-play-state: paused;
-        }
-        .is-playing .aurora-halo {
-            animation-play-state: running;
-            opacity: 0.9;
-        }
-
-        .portal-ring-outer {
-            background: conic-gradient(from 90deg, #4ade80, #22d3ee, #6366f1, #a78bfa, #f472b6, #4ade80);
-            animation: portalRotate 12s linear infinite;
-            animation-play-state: paused;
-        }
-        .portal-ring-inner {
-            background: conic-gradient(from 210deg, rgba(74, 222, 128, 0.9), rgba(34, 211, 238, 0.7), rgba(167, 139, 250, 0.8), rgba(74, 222, 128, 0.9));
-            animation: portalRotateReverse 8s linear infinite;
-            animation-play-state: paused;
-        }
-        .is-playing .portal-ring-outer,
-        .is-playing .portal-ring-inner { animation-play-state: running; }
-
-        .eq-bar {
-            width: 2.5px;
-            height: 4px;
-            border-radius: 99px;
-            background: linear-gradient(to top, #4ade80, #22d3ee, #c4b5fd);
-            transition: height 0.25s ease;
-        }
-        .is-playing .eq-bar:nth-child(1) { animation: eqWave 0.72s ease-in-out infinite; }
-        .is-playing .eq-bar:nth-child(2) { animation: eqWave 0.54s ease-in-out infinite 0.12s; }
-        .is-playing .eq-bar:nth-child(3) { animation: eqWave 0.86s ease-in-out infinite 0.22s; }
-        .is-playing .eq-bar:nth-child(4) { animation: eqWave 0.62s ease-in-out infinite 0.08s; }
-
-        .seek-track {
-            position: relative;
-            height: 6px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-        }
-        .seek-fill {
-            position: relative;
-            height: 100%;
-            width: 0%;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #4ade80 0%, #22d3ee 55%, #a78bfa 100%);
-        }
-        .seek-thumb {
-            position: absolute;
-            right: -6px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
-        }
-
-        input[type="range"].glass-range {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 4px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.16);
-            outline: none;
-            cursor: pointer;
-        }
-        input[type="range"].glass-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #f8fafc;
-            box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
-        }
-
-        .meter-fill {
-            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-            background: linear-gradient(90deg, #4ade80, #22d3ee, #a78bfa, #f472b6);
-        }
-
-        @keyframes tvStatic {
-            0% { opacity: 0.9; filter: contrast(1.8) brightness(1.3); }
-            30% { opacity: 0.35; filter: blur(1px) contrast(2); }
-            65% { opacity: 0.85; filter: contrast(1.4); }
-            100% { opacity: 1; filter: none; }
-        }
-        .tv-flicker { animation: tvStatic 0.35s ease-out; }
-        .tv-scanlines {
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(255, 255, 255, 0.03) 0px,
-                rgba(255, 255, 255, 0.03) 1px,
-                transparent 1px,
-                transparent 3px
-            );
-            pointer-events: none;
-        }
-
-        @keyframes scanBeam {
-            0% { top: 0%; opacity: 0.9; }
-            50% { top: calc(100% - 2px); opacity: 1; }
-            100% { top: 0%; opacity: 0.9; }
-        }
-        .scan-beam {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #4ade80, #22d3ee, transparent);
-            box-shadow: 0 0 12px #4ade80;
-            animation: scanBeam 1s ease-in-out infinite;
-        }
-
-        .coupon-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(167,139,250,0.055));
-            border: 1px dashed rgba(255, 255, 255, 0.24);
-            transition: all 0.28s ease;
-        }
-        .coupon-activated {
-            border-style: solid !important;
-            border-color: rgba(74, 222, 128, 0.72) !important;
-            background: linear-gradient(135deg, rgba(74,222,128,0.16), rgba(34,211,238,0.12)) !important;
-            box-shadow: 0 0 22px -6px rgba(74, 222, 128, 0.45);
-        }
-
-        .breath-orb {
-            transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 4s ease;
-        }
-        .breath-inhale {
-            transform: scale(1.26);
-            box-shadow: 0 0 42px rgba(74, 222, 128, 0.55), inset 0 0 24px rgba(34, 211, 238, 0.45);
-        }
-        .breath-hold {
-            transform: scale(1.26);
-            box-shadow: 0 0 48px rgba(167, 139, 250, 0.6), inset 0 0 26px rgba(244, 114, 182, 0.35);
-        }
-        .breath-exhale {
-            transform: scale(0.86);
-            box-shadow: 0 0 18px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.2);
-        }
-
-        .arcade-target {
-            position: absolute;
-            transform: translate(-50%, -50%) scale(0.3);
-            transition: transform 0.22s ease, opacity 0.25s ease;
-            user-select: none;
-            cursor: pointer;
-            filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
-        }
-        .arcade-target.show { transform: translate(-50%, -50%) scale(1); }
-        .arcade-target.pop { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
-
-        @keyframes springPop {
-            0% { opacity: 0; transform: translateY(8px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .spring-in { animation: springPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-        @keyframes floatBurst {
-            0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
-            100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
-        }
-        .burst-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 120;
-            user-select: none;
-            animation: floatBurst 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .hug-glass-btn {
-            background: linear-gradient(
-                135deg,
-                rgba(74, 222, 128, 0.28) 0%,
-                rgba(34, 211, 238, 0.24) 38%,
-                rgba(167, 139, 250, 0.28) 72%,
-                rgba(244, 114, 182, 0.28) 100%
-            );
-            backdrop-filter: blur(22px) saturate(190%);
-            -webkit-backdrop-filter: blur(22px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.30);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36), 0 14px 32px -10px rgba(0, 0, 0, 0.72);
-            transition: transform 0.2s ease;
-        }
-        .hug-glass-btn:active { transform: scale(0.95); }
-
-        .modal-backdrop {
-            background: rgba(5, 6, 12, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        @keyframes sheetUp {
-            0% { opacity: 0; transform: translateY(24px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .sheet-animate { animation: sheetUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-        .thin-scroll::-webkit-scrollbar { width: 4px; }
-        .thin-scroll::-webkit-scrollbar-track { background: transparent; }
 
         .space-grid {
             position: fixed;
@@ -393,8 +120,7 @@
             z-index: 1;
             pointer-events: none;
             opacity: 0.14;
-            background-image:
-                radial-gradient(rgba(167, 243, 208, 0.35) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(167, 243, 208, 0.35) 1px, transparent 1px);
             background-size: 44px 44px;
             -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
             mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
@@ -473,127 +199,285 @@
             .ambient-orb, .planet-ring, .shooting-star, .aurora-ribbon { animation: none !important; }
         }
 
-        .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
-
-        /* Спойлер-блок C-2411 */
-        .c2411-slot {
-            position: relative;
-            background: rgba(244, 114, 182, 0.06);
-            border: 1px solid rgba(244, 114, 182, 0.20);
-            border-radius: 16px;
-            padding: 12px;
-            text-align: left;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
-            user-select: none;
-        }
-        .c2411-slot:active { transform: scale(0.96); }
-        .c2411-slot.is-open {
-            background: rgba(52, 211, 153, 0.09);
-            border-color: rgba(52, 211, 153, 0.42);
-        }
-        .c2411-slot__hint {
-            display: block;
-            margin-top: 6px;
-            font-size: 11.5px;
-            line-height: 1.35;
-            color: #e2e8f0;
-            filter: blur(5px);
-            transition: filter 0.35s ease;
-        }
-        .c2411-slot.is-open .c2411-slot__hint {
-            filter: blur(0);
-        }
-        .c2411-scratch-box {
-            position: relative;
-            width: 100%;
-            height: 104px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(167, 139, 250, 0.18), rgba(52, 211, 153, 0.14));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 14px;
-        }
-        .c2411-scratch-box canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
-            cursor: crosshair;
-        }
-
-        
-
-
-        /* === ФИНАЛЬНАЯ ЧИСТАЯ ВЁРСТКА (РАБОТАЕТ БЕЗ CDN) === */
+        /* Основной контейнер */
         main {
+            position: relative;
+            z-index: 10;
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: 24px 16px 136px 16px !important;
+            padding: 24px 16px 136px 16px;
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
+
         header {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             gap: 12px;
+            padding-top: 4px;
         }
-        section.liquid-card {
+
+        /* Карточки */
+        .liquid-card {
+            position: relative;
+            width: 100%;
             padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 16px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.085) 0%,
+                rgba(255, 255, 255, 0.025) 55%,
+                rgba(139, 92, 246, 0.055) 100%
+            );
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
+            border-radius: 28px;
+            box-shadow:
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
+                inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
+                0 22px 44px -18px rgba(0, 0, 0, 0.78);
+            overflow: hidden;
+            transform: translate3d(0, 0, 0);
         }
-        .grid-cols-4 {
-            display: grid !important;
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            gap: 8px !important;
+        .liquid-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(103, 232, 249, 0.26) 28%,
+                rgba(255, 255, 255, 0.06) 55%,
+                rgba(167, 139, 250, 0.24) 85%,
+                rgba(52, 211, 153, 0.22) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .liquid-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px) saturate(175%);
+            -webkit-backdrop-filter: blur(18px) saturate(175%);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+            font-size: 11px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #4ade80;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.95);
+            animation: pulseDot 2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-sub {
+            font-size: 13.5px;
+            color: rgba(203, 213, 225, 0.85);
+            margin-top: 4px;
+        }
+
+        .timer-card {
+            padding: 12px 14px;
+            gap: 10px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
             width: 100%;
         }
-        .grid-cols-2 {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 10px !important;
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
             width: 100%;
         }
-        #spGrid .col-span-2 {
-            grid-column: 1 / -1 !important;
+        .col-span-2 {
+            grid-column: 1 / -1;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 4px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .stat-num {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+        .stat-num-sm { font-size: 18px; }
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .date-line {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .secret-date-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            margin: 0 3px;
+            border-radius: 7px;
+            background: rgba(52, 211, 153, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            color: #6ee7b7;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .secret-date-btn:active { transform: scale(0.95); }
+
+        .sec-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+        }
+        .sec-eyebrow {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+        .sec-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+        .sec-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .sec-icon {
+            font-size: 20px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .text-emerald { color: #6ee7b7; }
+        .text-pink { color: #f9a8d4; }
+        .text-violet { color: #c4b5fd; }
+
+        /* Спойлер-блок */
+        .sp-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #cbd5e1;
         }
         .c2411-slot {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 6px;
             width: 100%;
             min-width: 0;
+            background: rgba(244, 114, 182, 0.08);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+            user-select: none;
+            color: #f4f6fb;
         }
-        .c2411-slot > div:first-child {
+        .c2411-slot:active { transform: scale(0.96); }
+        .c2411-slot.is-open {
+            background: rgba(52, 211, 153, 0.11);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .c2411-slot__top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
             width: 100%;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f9a8d4;
         }
+        .c2411-slot.is-open .c2411-slot__top { color: #6ee7b7; }
         .c2411-slot__hint {
-            margin-top: 0;
+            display: block;
+            font-size: 11.5px;
+            line-height: 1.38;
+            color: #e2e8f0;
+            filter: blur(5px);
+            transition: filter 0.35s ease;
             word-break: break-word;
         }
-        /* Скретч-бокс: непрозрачный слой до стирания */
+        .c2411-slot.is-open .c2411-slot__hint { filter: blur(0); }
+
         .c2411-scratch-box {
             position: relative;
             width: 100%;
             height: 104px;
             border-radius: 16px;
             overflow: hidden;
-            background: #090d1a !important;
+            background: #090d1a;
             border: 1px solid rgba(255, 255, 255, 0.16);
             display: flex;
             align-items: center;
@@ -604,10 +488,11 @@
         .c2411-scratch-box > span {
             position: relative;
             z-index: 1;
-            color: #f8fafc;
             font-size: 13px;
             font-weight: 600;
+            color: #f8fafc;
             line-height: 1.4;
+            user-select: none;
         }
         .c2411-scratch-box canvas {
             position: absolute;
@@ -618,494 +503,929 @@
             touch-action: none;
             cursor: crosshair;
         }
-        /* Кнопки плеера — жёсткие размеры и иконки */
-        #playerCard button { flex-shrink: 0; }
-        #muteBtn {
-            width: 38px !important;
-            height: 38px !important;
-            min-width: 38px !important;
-            border-radius: 9999px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+
+        /* Плеер */
+        .aurora-halo {
+            position: absolute;
+            inset: -24px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(52, 211, 153, 0.16),
+                rgba(34, 211, 238, 0.14),
+                rgba(167, 139, 250, 0.18),
+                rgba(244, 114, 182, 0.14),
+                rgba(52, 211, 153, 0.16)
+            );
+            filter: blur(38px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+            animation: portalRotate 22s linear infinite;
+            animation-play-state: paused;
         }
-        #prevTrackBtn, #nextTrackBtn {
-            width: 42px !important;
-            height: 42px !important;
-            min-width: 42px !important;
-            border-radius: 9999px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+        .is-playing .aurora-halo {
+            animation-play-state: running;
+            opacity: 0.9;
         }
-        #playPauseBtn {
-            width: 64px !important;
-            height: 64px !important;
-            min-width: 64px !important;
-            border-radius: 9999px !important;
-            background: #ffffff !important;
-            color: #05060c !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+        @keyframes portalRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes portalRotateReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes eqWave { 0%, 100% { height: 4px; } 50% { height: 17px; } }
+
+        .disc-wrap {
+            position: relative;
+            z-index: 10;
+            margin: 4px auto;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        #playerCard svg:not(.hidden) {
-            display: block;
-            flex-shrink: 0;
+        .portal-ring-outer {
+            position: relative;
+            width: 168px;
+            height: 168px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: conic-gradient(from 90deg, #4ade80, #22d3ee, #6366f1, #a78bfa, #f472b6, #4ade80);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+            animation: portalRotate 12s linear infinite;
+            animation-play-state: paused;
         }
-        #muteBtn svg, #prevTrackBtn svg, #nextTrackBtn svg {
-            width: 16px !important;
-            height: 16px !important;
+        .portal-ring-core {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: #05060c;
+            padding: 6px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
-        #playPauseBtn svg {
-            width: 28px !important;
-            height: 28px !important;
+        .portal-ring-inner {
+            position: absolute;
+            inset: 12px;
+            border-radius: 9999px;
+            opacity: 0.45;
+            filter: blur(12px);
+            background: conic-gradient(from 210deg, rgba(74, 222, 128, 0.9), rgba(34, 211, 238, 0.7), rgba(167, 139, 250, 0.8), rgba(74, 222, 128, 0.9));
+            animation: portalRotateReverse 8s linear infinite;
+            animation-play-state: paused;
         }
-        #volumeSlider {
-            width: 68px !important;
-            min-width: 68px !important;
-            flex-shrink: 0 !important;
+        .is-playing .portal-ring-outer,
+        .is-playing .portal-ring-inner { animation-play-state: running; }
+
+        .disc-center {
+            position: relative;
+            z-index: 10;
+            width: 124px;
+            height: 124px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0.68));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        .hidden { display: none !important; }
-        .modal-backdrop.flex, #noteModal.flex, #secretModal.flex, #lightboxModal.flex, #playlistDrawer.flex {
-            display: flex !important;
+        .disc-heart {
+            width: 42px;
+            height: 42px;
+            color: rgba(255, 255, 255, 0.92);
+            filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.55));
         }
-        #timerDays, #timerHours, #timerMinutes, #timerSeconds,
-        #spDays, #spHours, #spMins, #spSecs {
-            display: block;
-            line-height: 1.15;
+        .eq-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+        }
+        .eq-bar {
+            width: 2.5px;
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #4ade80, #22d3ee, #c4b5fd);
+        }
+        .is-playing .eq-bar:nth-child(1) { animation: eqWave 0.72s ease-in-out infinite; }
+        .is-playing .eq-bar:nth-child(2) { animation: eqWave 0.54s ease-in-out infinite 0.12s; }
+        .is-playing .eq-bar:nth-child(3) { animation: eqWave 0.86s ease-in-out infinite 0.22s; }
+        .is-playing .eq-bar:nth-child(4) { animation: eqWave 0.62s ease-in-out infinite 0.08s; }
+
+        .player-meta {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .track-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .track-sub {
+            font-size: 12px;
+            color: rgba(203, 213, 225, 0.85);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
+        .seek-track {
+            position: relative;
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+        }
+        .seek-fill {
+            position: relative;
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #4ade80 0%, #22d3ee 55%, #a78bfa 100%);
+        }
+        .seek-thumb {
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #94a3b8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .controls-row {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 4px;
+        }
+        .controls-mid {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .liquid-tile {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .liquid-tile:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(103, 232, 249, 0.34);
+        }
+        .liquid-tile:active { transform: scale(0.96); }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8fafc;
+            flex-shrink: 0;
+        }
+        .icon-btn svg { width: 16px; height: 16px; display: block; }
+
+        .play-btn {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            border-radius: 9999px;
+            background: #ffffff;
+            color: #05060c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 28px rgba(255, 255, 255, 0.22), 0 0 22px rgba(74, 222, 128, 0.28);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+        .play-btn:active { transform: scale(0.95); }
+        .play-btn svg { width: 28px; height: 28px; display: block; }
+
+        .vol-wrap {
+            width: 68px;
+            min-width: 68px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+        input[type="range"].glass-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.18);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].glass-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f8fafc;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+        }
+
+        .playlist-drawer {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .playlist-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .track-row {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .track-row.active {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(110, 231, 183, 0.45);
+        }
+
+        .fallback-bar {
+            position: relative;
+            z-index: 10;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.30);
+            font-size: 11.5px;
+            color: #fef3c7;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Фото-архив */
+        .photo-slot {
+            padding: 8px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            width: 100%;
+        }
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(15, 23, 42, 0.9), rgba(139, 92, 246, 0.18));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px;
+            text-align: center;
+        }
+        .photo-caption {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Кнопки разделов */
+        .note-btn {
+            padding: 14px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .comp-box {
+            min-height: 100px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 14px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .full-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Купоны */
+        .coupon-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(167,139,250,0.06));
+            border: 1px dashed rgba(255, 255, 255, 0.24);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: left;
+            cursor: pointer;
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+        .coupon-activated {
+            border-style: solid !important;
+            border-color: rgba(74, 222, 128, 0.72) !important;
+            background: linear-gradient(135deg, rgba(74,222,128,0.16), rgba(34,211,238,0.12)) !important;
+            box-shadow: 0 0 22px -6px rgba(74, 222, 128, 0.45);
+        }
+
+        /* Нижняя панель */
+        .bottom-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.28s ease;
+            max-width: 400px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #ffffff;
+            padding: 8px 16px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hug-glass-btn {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 448px;
+            padding: 14px 24px;
+            border-radius: 9999px;
+            background: linear-gradient(
+                135deg,
+                rgba(74, 222, 128, 0.30) 0%,
+                rgba(34, 211, 238, 0.26) 38%,
+                rgba(167, 139, 250, 0.30) 72%,
+                rgba(244, 114, 182, 0.30) 100%
+            );
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36), 0 14px 32px -10px rgba(0, 0, 0, 0.72);
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .hug-glass-btn:active { transform: scale(0.95); }
+
+        /* Модалки */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            padding: 14px;
+            background: rgba(5, 6, 12, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .modal-backdrop { align-items: center; }
+        }
+        .modal-sheet {
+            max-width: 420px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes sheetUp {
+            0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .secret-scroll {
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.06), rgba(255, 255, 255, 0.02), rgba(139, 92, 246, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #f1f5f9;
+            overflow-y: auto;
+        }
+
+        .hidden { display: none !important; }
+
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 120;
+            user-select: none;
+            animation: floatBurst 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes floatBurst {
+            0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+        @keyframes springPop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .spring-in { animation: springPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        .thin-scroll::-webkit-scrollbar { width: 4px; }
+        .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+        .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+
+        footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: #64748b;
+            padding: 8px 0 16px;
+        }
     </style>
 </head>
-<body class="selection:bg-emerald-400/30 selection:text-emerald-100">
+<body>
 
     <canvas id="galaxyCanvas"></canvas>
     <div class="space-vignette"></div>
-    <div class="ambient-orb w-56 h-56 bg-emerald-400/40 top-12 -left-16"></div>
-    <div class="ambient-orb w-64 h-64 bg-violet-500/35 bottom-24 -right-20" style="animation-delay: -6s;"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
     <div class="aurora-ribbon"></div>
     <div class="space-grid"></div>
     <div class="planet-ring"></div>
     <div class="shooting-star"></div>
 
-    <main class="relative z-10 w-full max-w-[480px] mx-auto px-4 pt-6 pb-28 flex flex-col gap-5">
-
-        <header class="text-center flex flex-col items-center gap-3 pt-1">
-            <div class="liquid-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wide text-slate-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(74,222,128,0.95)] animate-pulse"></span>
-                <span>Измерение <span class="font-mono-tech text-emerald-300">C-2411</span> • Сделано с теплом</span>
+    <main>
+        <header>
+            <div class="liquid-pill">
+                <span class="pulse-dot"></span>
+                <span>Измерение <span class="font-mono-tech text-emerald">C-2411</span> • Сделано с теплом</span>
             </div>
 
-            <div class="space-y-1">
-                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-300/80 leading-tight">
-                    Наша Вселенная C-2411
-                </h1>
-                <p class="text-[13.5px] text-slate-300/85">
-                    Для Катеньки от Лёши ❤️
-                </p>
+            <div>
+                <h1 class="font-display hero-title">Наша Вселенная C-2411</h1>
+                <p class="hero-sub">Для Катеньки от Лёши ❤️</p>
             </div>
 
-            <div class="w-full liquid-card px-3.5 py-3 mt-1">
-                <div class="grid grid-cols-4 gap-2">
-                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <span id="timerDays" class="font-mono-tech text-xl font-semibold text-white tabular-nums">0</span>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">дней</span>
+            <div class="liquid-card timer-card">
+                <div class="grid-4">
+                    <div class="stat-box">
+                        <span id="timerDays" class="font-mono-tech stat-num">0</span>
+                        <span class="stat-label">дней</span>
                     </div>
-                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <span id="timerHours" class="font-mono-tech text-xl font-semibold text-white tabular-nums">00</span>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">часов</span>
+                    <div class="stat-box">
+                        <span id="timerHours" class="font-mono-tech stat-num">00</span>
+                        <span class="stat-label">часов</span>
                     </div>
-                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <span id="timerMinutes" class="font-mono-tech text-xl font-semibold text-white tabular-nums">00</span>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">минут</span>
+                    <div class="stat-box">
+                        <span id="timerMinutes" class="font-mono-tech stat-num">00</span>
+                        <span class="stat-label">минут</span>
                     </div>
-                    <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <span id="timerSeconds" class="font-mono-tech text-xl font-semibold text-emerald-300 tabular-nums">00</span>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">секунд</span>
+                    <div class="stat-box">
+                        <span id="timerSeconds" class="font-mono-tech stat-num text-emerald">00</span>
+                        <span class="stat-label">секунд</span>
                     </div>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-2 font-mono-tech tracking-wide select-none">
+                <p class="date-line font-mono-tech">
                     вместе с
-                    <button id="secretDateBtn" type="button" class="text-emerald-300 hover:text-emerald-200 active:scale-95 transition-all cursor-pointer px-1.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.1]">
-                        24.11.2026
-                    </button>
+                    <button id="secretDateBtn" type="button" class="secret-date-btn">24.11.2026</button>
                     • во всех измерениях
                 </p>
             </div>
         </header>
 
-        <!-- НОВЫЙ БЛОК: Секретный груз / Спойлер-интерактив -->
-        <section id="c2411Spoiler" class="liquid-card p-5 space-y-4">
-            <div class="flex items-start justify-between gap-3">
+        <!-- Секретный груз / Спойлер-интерактив -->
+        <section id="c2411Spoiler" class="liquid-card">
+            <div class="sec-head">
                 <div>
-                    <span class="font-mono-tech text-[10.5px] uppercase tracking-wider text-emerald-300">Секретный груз • Миссия 26.12</span>
-                    <h3 class="font-display text-base font-bold text-white mt-0.5">7 розовых конвертов</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Портал откроется при встрече</p>
+                    <span class="font-mono-tech sec-eyebrow">Секретный груз • Миссия 26.12</span>
+                    <h3 class="font-display sec-title">7 розовых конвертов</h3>
+                    <p class="sec-sub">Портал откроется при встрече</p>
                 </div>
-                <span class="text-lg opacity-85" aria-hidden="true">🎁</span>
+                <span class="sec-icon" aria-hidden="true">🎁</span>
             </div>
 
-            <div class="grid grid-cols-4 gap-2">
-                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                    <span id="spDays" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
-                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">дней</span>
+            <div class="grid-4">
+                <div class="stat-box">
+                    <span id="spDays" class="font-mono-tech stat-num stat-num-sm text-pink">00</span>
+                    <span class="stat-label">дней</span>
                 </div>
-                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                    <span id="spHours" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
-                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">часов</span>
+                <div class="stat-box">
+                    <span id="spHours" class="font-mono-tech stat-num stat-num-sm text-pink">00</span>
+                    <span class="stat-label">часов</span>
                 </div>
-                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                    <span id="spMins" class="font-mono-tech text-lg font-semibold text-pink-300 tabular-nums">00</span>
-                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">минут</span>
+                <div class="stat-box">
+                    <span id="spMins" class="font-mono-tech stat-num stat-num-sm text-pink">00</span>
+                    <span class="stat-label">минут</span>
                 </div>
-                <div class="flex flex-col items-center py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                    <span id="spSecs" class="font-mono-tech text-lg font-semibold text-emerald-300 tabular-nums">00</span>
-                    <span class="text-[9.5px] uppercase tracking-wider text-slate-400 mt-0.5">секунд</span>
+                <div class="stat-box">
+                    <span id="spSecs" class="font-mono-tech stat-num stat-num-sm text-emerald">00</span>
+                    <span class="stat-label">секунд</span>
                 </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[12px] text-slate-300">
-                <span>Попыток вскрытия: <strong id="spAttempts" class="font-mono-tech text-violet-300">0</strong></span>
-                <span class="font-mono-tech text-[11px] text-emerald-300/90">🔒 до встречи</span>
+            <div class="sp-bar">
+                <span>Попыток вскрытия: <strong id="spAttempts" class="font-mono-tech text-violet">0</strong></span>
+                <span class="font-mono-tech text-emerald" style="font-size:11px;white-space:nowrap;">🔒 до встречи</span>
             </div>
 
-            <div id="spGrid" class="grid grid-cols-2 gap-2.5"></div>
+            <div id="spGrid" class="grid-2"></div>
 
-            <div class="space-y-2 pt-1">
-                <div class="flex items-center justify-between">
-                    <span class="text-[12px] font-semibold text-white">Бонус-спойлер (сотри пальцем)</span>
-                    <button id="spResetScratch" type="button" class="text-[11px] font-mono-tech text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer">затереть</button>
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-size:12px;font-weight:600;color:#fff;">Бонус-спойлер (сотри пальцем)</span>
+                    <button id="spResetScratch" type="button" class="font-mono-tech" style="font-size:11px;color:#94a3b8;cursor:pointer;">затереть</button>
                 </div>
                 <div class="c2411-scratch-box">
-                    <span class="text-[13px] font-semibold text-white select-none">Внутри точно будут котики, кое-что сладкое и частичка тепла для тебя ✨</span>
+                    <span>Внутри точно будут котики, кое-что сладкое и частичка тепла для тебя ✨</span>
                     <canvas id="spScratchCanvas"></canvas>
                 </div>
             </div>
         </section>
 
-        <section id="playerCard" class="liquid-card p-5 flex flex-col gap-4">
+        <!-- Плеер -->
+        <section id="playerCard" class="liquid-card">
             <div class="aurora-halo"></div>
-            <div class="relative z-10 mx-auto w-[180px] h-[180px] flex items-center justify-center my-1">
-                <div class="portal-ring-outer relative w-[168px] h-[168px] rounded-full p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
-                    <div class="w-full h-full rounded-full bg-[#05060c] p-[6px] relative flex items-center justify-center overflow-hidden">
-                        <div class="portal-ring-inner absolute inset-3 rounded-full opacity-45 blur-md"></div>
-                        <div class="relative z-10 w-[124px] h-[124px] rounded-full bg-gradient-to-br from-white/[0.08] to-black/65 border border-white/15 backdrop-blur-md flex flex-col items-center justify-center">
-                            <svg class="w-11 h-11 text-white/90 drop-shadow-[0_0_16px_rgba(74,222,128,0.5)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <div class="disc-wrap">
+                <div class="portal-ring-outer">
+                    <div class="portal-ring-core">
+                        <div class="portal-ring-inner"></div>
+                        <div class="disc-center">
+                            <svg class="disc-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                             </svg>
-                            <div class="flex items-end gap-[3px] h-[18px] mt-1">
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
+                            <div class="eq-row">
+                                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="relative z-10 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <h2 id="trackTitle" class="font-display text-lg font-bold text-white truncate">Я и твой кот</h2>
-                    <p class="text-xs text-slate-300/80 mt-0.5 truncate">
-                        <span id="trackArtist">Свидание</span> • <span id="playerStatusText" class="text-emerald-300">нажми play</span>
+            <div class="player-meta">
+                <div style="min-width:0;">
+                    <h2 id="trackTitle" class="font-display track-title">Я и твой кот</h2>
+                    <p class="track-sub">
+                        <span id="trackArtist">Свидание</span> • <span id="playerStatusText" class="text-emerald">нажми play</span>
                     </p>
                 </div>
-                <button id="playlistToggleBtn" type="button" class="liquid-pill px-3 py-1.5 rounded-full text-[11px] font-medium text-emerald-200 hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer flex items-center gap-1.5">
+                <button id="playlistToggleBtn" type="button" class="liquid-pill" style="cursor:pointer;color:#a7f3d0;flex-shrink:0;">
                     <span>Плейлист</span>
-                    <span id="playlistChevron" class="text-[9px] transition-transform duration-200">▼</span>
+                    <span id="playlistChevron" style="font-size:9px;transition:transform 0.2s ease;">▼</span>
                 </button>
             </div>
 
             <audio id="bgMusic" src="music.mp3" preload="metadata"></audio>
 
-            <div id="audioFallback" class="relative z-10 hidden px-3.5 py-2.5 rounded-2xl bg-amber-400/10 border border-amber-300/25 text-[11.5px] text-amber-100/90 leading-snug text-center">
-                Загрузи <span id="missingFileName" class="font-mono-tech font-semibold text-white">music.mp3</span> рядом с <span class="font-mono-tech">index.html</span>, чтобы заиграл трек ✨
+            <div id="audioFallback" class="fallback-bar hidden">
+                Загрузи <span id="missingFileName" class="font-mono-tech" style="font-weight:600;color:#fff;">music.mp3</span> рядом с <span class="font-mono-tech">index.html</span>, чтобы заиграл трек ✨
             </div>
 
-            <div class="relative z-10 space-y-2">
+            <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:8px;">
                 <div id="seekTrack" class="seek-track" role="slider" aria-label="Позиция трека">
-                    <div id="seekFill" class="seek-fill">
-                        <div class="seek-thumb"></div>
-                    </div>
+                    <div id="seekFill" class="seek-fill"><div class="seek-thumb"></div></div>
                 </div>
-                <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 tabular-nums">
-                    <span id="curTime">0:00</span>
-                    <span id="durTime">0:00</span>
+                <div class="time-row font-mono-tech">
+                    <span id="curTime">0:00</span><span id="durTime">0:00</span>
                 </div>
             </div>
 
-            <div class="relative z-10 flex items-center justify-between gap-2 pt-1">
-                <button id="muteBtn" type="button" aria-label="Звук" class="w-9 h-9 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer shrink-0">
-                    <svg id="volHighIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                    </svg>
-                    <svg id="volMuteIcon" class="w-4 h-4 hidden text-rose-300" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-                    </svg>
+            <div class="controls-row">
+                <button id="muteBtn" type="button" aria-label="Звук" class="liquid-tile icon-btn">
+                    <svg id="volHighIcon" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    <svg id="volMuteIcon" class="hidden" style="color:#fda4af;" fill="currentColor" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                 </button>
 
-                <div class="flex items-center gap-3">
-                    <button id="prevTrackBtn" type="button" aria-label="Предыдущий трек" class="w-10 h-10 rounded-full liquid-tile flex items-center justify-center text-white cursor-pointer">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                <div class="controls-mid">
+                    <button id="prevTrackBtn" type="button" aria-label="Предыдущий трек" class="liquid-tile icon-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                     </button>
-
-                    <button id="playPauseBtn" type="button" aria-label="Играть или пауза" class="w-16 h-16 rounded-full bg-white text-[#05060c] flex items-center justify-center shadow-[0_10px_28px_rgba(255,255,255,0.22),0_0_22px_rgba(74,222,128,0.28)] active:scale-95 transition-transform cursor-pointer shrink-0">
-                        <svg id="playIcon" class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <svg id="pauseIcon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    <button id="playPauseBtn" type="button" aria-label="Играть или пауза" class="play-btn">
+                        <svg id="playIcon" style="margin-left:3px;" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="pauseIcon" class="hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                     </button>
-
-                    <button id="nextTrackBtn" type="button" aria-label="Следующий трек" class="w-10 h-10 rounded-full liquid-tile flex items-center justify-center text-white cursor-pointer">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    <button id="nextTrackBtn" type="button" aria-label="Следующий трек" class="liquid-tile icon-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                     </button>
                 </div>
 
-                <div class="w-16 flex items-center shrink-0">
-                    <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Громкость" class="glass-range w-full">
+                <div class="vol-wrap">
+                    <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Громкость" class="glass-range">
                 </div>
             </div>
 
-            <div id="playlistDrawer" class="relative z-10 hidden flex-col gap-1.5 pt-2 border-t border-white/[0.08]">
-                <div id="playlistItems" class="thin-scroll flex flex-col gap-1.5 max-h-[240px] overflow-y-auto pr-0.5"></div>
+            <div id="playlistDrawer" class="playlist-drawer hidden">
+                <div id="playlistItems" class="playlist-scroll thin-scroll"></div>
             </div>
         </section>
 
-        <section class="liquid-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
+        <!-- Архив фото -->
+        <section class="liquid-card">
+            <div class="sec-head">
                 <div>
-                    <h3 class="font-display text-base font-bold text-white">Архив измерения C-2411</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Нажми на кадр, чтобы открыть</p>
+                    <h3 class="font-display sec-title">Архив измерения C-2411</h3>
+                    <p class="sec-sub">Нажми на кадр, чтобы открыть</p>
                 </div>
-                <span class="text-lg opacity-85" aria-hidden="true">📸</span>
+                <span class="sec-icon" aria-hidden="true">📸</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" data-src="IMG_20261219_144747_460.jpg" data-caption="Лёша" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
-                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-emerald-500/15 via-slate-900 to-violet-500/20 border border-white/10">
-                        <img src="IMG_20261219_144747_460.jpg" alt="Лёша" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            <div class="grid-2">
+                <button type="button" data-src="IMG_20261219_144747_460.jpg" data-caption="Лёша" class="photo-slot liquid-tile">
+                    <div class="photo-frame">
+                        <img src="IMG_20261219_144747_460.jpg" alt="Лёша" loading="lazy"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
-                            <span class="text-2xl opacity-80">🛸</span>
-                            <span class="font-mono-tech text-[9px] text-emerald-300/90 break-all">IMG_20261219_144747_460.jpg</span>
+                        <div class="photo-fallback hidden">
+                            <span style="font-size:26px;">🛸</span>
+                            <span class="font-mono-tech text-emerald" style="font-size:9px;word-break:break-all;">IMG_20261219_144747_460.jpg</span>
                         </div>
                     </div>
-                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Лёша</span>
+                    <span class="photo-caption">Лёша</span>
                 </button>
 
-                <button type="button" data-src="IMG_20261219_144740_123.jpg" data-caption="Катенька" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
-                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-pink-500/15 via-slate-900 to-cyan-500/20 border border-white/10">
-                        <img src="IMG_20261219_144740_123.jpg" alt="Катенька" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                <button type="button" data-src="IMG_20261219_144740_123.jpg" data-caption="Катенька" class="photo-slot liquid-tile">
+                    <div class="photo-frame">
+                        <img src="IMG_20261219_144740_123.jpg" alt="Катенька" loading="lazy"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
-                            <span class="text-2xl opacity-80">🐾</span>
-                            <span class="font-mono-tech text-[9px] text-pink-300/90 break-all">IMG_20261219_144740_123.jpg</span>
+                        <div class="photo-fallback hidden">
+                            <span style="font-size:26px;">🐾</span>
+                            <span class="font-mono-tech text-pink" style="font-size:9px;word-break:break-all;">IMG_20261219_144740_123.jpg</span>
                         </div>
                     </div>
-                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Катенька</span>
+                    <span class="photo-caption">Катенька</span>
                 </button>
 
-                <button type="button" data-src="IMG_20261219_144803_293.jpg" data-caption="Мы вдвоём" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
-                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-violet-500/20 via-slate-900 to-emerald-500/15 border border-white/10">
-                        <img src="IMG_20261219_144803_293.jpg" alt="Мы вдвоём" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                <button type="button" data-src="IMG_20261219_144803_293.jpg" data-caption="Мы вдвоём" class="photo-slot liquid-tile">
+                    <div class="photo-frame">
+                        <img src="IMG_20261219_144803_293.jpg" alt="Мы вдвоём" loading="lazy"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
-                            <span class="text-2xl opacity-80">💚</span>
-                            <span class="font-mono-tech text-[9px] text-cyan-300/90 break-all">IMG_20261219_144803_293.jpg</span>
+                        <div class="photo-fallback hidden">
+                            <span style="font-size:26px;">💚</span>
+                            <span class="font-mono-tech text-emerald" style="font-size:9px;word-break:break-all;">IMG_20261219_144803_293.jpg</span>
                         </div>
                     </div>
-                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Мы вдвоём</span>
+                    <span class="photo-caption">Мы вдвоём</span>
                 </button>
 
-                <button type="button" data-src="IMG_20261219_144748_998.jpg" data-caption="Наша вселенная" class="photo-slot liquid-tile rounded-2xl p-2 flex flex-col gap-2 text-left cursor-pointer group">
-                    <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-cyan-500/15 via-slate-900 to-fuchsia-500/20 border border-white/10">
-                        <img src="IMG_20261219_144748_998.jpg" alt="Наша вселенная" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                <button type="button" data-src="IMG_20261219_144748_998.jpg" data-caption="Наша вселенная" class="photo-slot liquid-tile">
+                    <div class="photo-frame">
+                        <img src="IMG_20261219_144748_998.jpg" alt="Наша вселенная" loading="lazy"
                              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center gap-1">
-                            <span class="text-2xl opacity-80">🌌</span>
-                            <span class="font-mono-tech text-[9px] text-violet-300/90 break-all">IMG_20261219_144748_998.jpg</span>
+                        <div class="photo-fallback hidden">
+                            <span style="font-size:26px;">🌌</span>
+                            <span class="font-mono-tech text-violet" style="font-size:9px;word-break:break-all;">IMG_20261219_144748_998.jpg</span>
                         </div>
                     </div>
-                    <span class="text-[12px] font-semibold text-white text-center leading-tight">Наша вселенная</span>
+                    <span class="photo-caption">Наша вселенная</span>
                 </button>
             </div>
         </section>
 
-        <section class="liquid-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
+        <!-- Открой, когда... -->
+        <section class="liquid-card">
+            <div class="sec-head">
                 <div>
-                    <h3 class="font-display text-base font-bold text-white">Открой, когда…</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Выбери конверт по настроению</p>
+                    <h3 class="font-display sec-title">Открой, когда…</h3>
+                    <p class="sec-sub">Выбери конверт по настроению</p>
                 </div>
-                <span class="text-lg opacity-85" aria-hidden="true">💌</span>
+                <span class="sec-icon" aria-hidden="true">💌</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" data-cat="sad" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
-                    <span class="text-xl">🌧️</span>
-                    <div class="text-[13px] font-semibold text-white leading-snug">Когда грустно</div>
+            <div class="grid-2">
+                <button type="button" data-cat="sad" class="open-note-btn liquid-tile note-btn">
+                    <span style="font-size:20px;">🌧️</span><span>Когда грустно</span>
                 </button>
-                <button type="button" data-cat="mom" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
-                    <span class="text-xl">🔥</span>
-                    <div class="text-[13px] font-semibold text-white leading-snug">Когда мама бесит</div>
+                <button type="button" data-cat="mom" class="open-note-btn liquid-tile note-btn">
+                    <span style="font-size:20px;">🔥</span><span>Когда мама бесит</span>
                 </button>
-                <button type="button" data-cat="miss" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
-                    <span class="text-xl">🥺</span>
-                    <div class="text-[13px] font-semibold text-white leading-snug">Когда скучаешь</div>
+                <button type="button" data-cat="miss" class="open-note-btn liquid-tile note-btn">
+                    <span style="font-size:20px;">🥺</span><span>Когда скучаешь</span>
                 </button>
-                <button type="button" data-cat="smile" class="open-note-btn liquid-tile rounded-2xl p-3.5 text-left flex flex-col gap-2 cursor-pointer">
-                    <span class="text-xl">✨</span>
-                    <div class="text-[13px] font-semibold text-white leading-snug">Когда хочешь улыбнуться</div>
+                <button type="button" data-cat="smile" class="open-note-btn liquid-tile note-btn">
+                    <span style="font-size:20px;">✨</span><span>Когда хочешь улыбнуться</span>
                 </button>
             </div>
         </section>
 
-        <section class="liquid-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
+        <!-- Почему ты лучшая -->
+        <section class="liquid-card">
+            <div class="sec-head">
                 <div>
-                    <h3 class="font-display text-base font-bold text-white">Почему ты лучшая</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Особая глава C-2411 на каждый клик</p>
+                    <h3 class="font-display sec-title">Почему ты лучшая</h3>
+                    <p class="sec-sub">Особая глава C-2411 на каждый клик</p>
                 </div>
-                <span class="text-lg opacity-85" aria-hidden="true">🐾</span>
+                <span class="sec-icon" aria-hidden="true">🐾</span>
             </div>
 
-            <div class="min-h-[100px] rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 flex items-center justify-center text-center">
-                <p id="compText" class="text-[14px] text-slate-200 leading-relaxed">
-                    Нажми на кнопку — здесь всегда найдётся новая причина, почему ты моя любимая 🐾
-                </p>
+            <div class="comp-box">
+                <p id="compText">Нажми на кнопку — здесь всегда найдётся новая причина, почему ты моя любимая 🐾</p>
             </div>
 
-            <button id="compNextBtn" type="button" class="w-full py-3 rounded-2xl liquid-tile text-[13.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
-                <span>Узнать ещё</span>
-                <span class="text-emerald-300">→</span>
+            <button id="compNextBtn" type="button" class="liquid-tile full-btn">
+                <span>Узнать ещё</span><span class="text-emerald">→</span>
             </button>
         </section>
 
-        <section class="liquid-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
+        <!-- Купоны -->
+        <section class="liquid-card">
+            <div class="sec-head">
                 <div>
-                    <h3 class="font-display text-base font-bold text-white">Арсенал сюрпризов</h3>
-                    <p class="text-[12px] text-slate-400 mt-0.5">Активируй купон и пришли скрин Лёше</p>
+                    <h3 class="font-display sec-title">Арсенал сюрпризов</h3>
+                    <p class="sec-sub">Активируй купон и пришли скрин Лёше</p>
                 </div>
-                <span class="text-lg opacity-85" aria-hidden="true">🎟️</span>
+                <span class="sec-icon" aria-hidden="true">🎟️</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">💋</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Зачмокать и не отпускать</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🎬</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Кино под одеялом</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🍫</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Вечер с любимым чаем</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🌙</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Прогулка без повода</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🫂</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Тёплые объятия без лимита</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🗺️</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Свидание по твоему плану</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">📞</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Ночной разговор до сна</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
-                <button type="button" class="coupon-btn coupon-card rounded-2xl p-3 text-left flex flex-col gap-1 cursor-pointer">
-                    <span class="text-lg">🎁</span>
-                    <span class="text-[12.5px] font-semibold text-white leading-snug">Особая глава C-2411</span>
-                    <span class="coupon-status text-[10.5px] text-emerald-300/80 font-mono-tech">нажми</span>
-                </button>
+            <div class="grid-2">
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">💋</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Зачмокать и не отпускать</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🎬</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Кино под одеялом</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🍫</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Вечер с любимым чаем</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🌙</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Прогулка без повода</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🫂</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Тёплые объятия без лимита</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🗺️</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Свидание по твоему плану</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">📞</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Ночной разговор до сна</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
+                <button type="button" class="coupon-btn coupon-card"><span style="font-size:18px;">🎁</span><span style="font-size:12.5px;font-weight:600;line-height:1.3;">Особая глава C-2411</span><span class="coupon-status font-mono-tech text-emerald" style="font-size:10.5px;">нажми</span></button>
             </div>
         </section>
 
-        <footer class="text-center text-[11.5px] text-slate-500 pt-2 pb-4 font-mono-tech">
-            C-2411 • всегда рядом, твой Лёша
-        </footer>
+        <footer class="font-mono-tech">C-2411 • всегда рядом, твой Лёша</footer>
     </main>
 
-    <div class="fixed bottom-4 left-0 right-0 z-40 px-4 flex flex-col items-center gap-2 pointer-events-none">
-        <div id="toastBox" class="opacity-0 translate-y-2 transition-all duration-300 liquid-pill px-4 py-2 rounded-full text-[12.5px] font-medium text-white max-w-[400px] text-center shadow-xl"></div>
-        <button id="hugBtn" type="button" class="pointer-events-auto hug-glass-btn w-full max-w-[448px] py-3.5 px-6 rounded-full text-[14.5px] font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
-            <span>Обнять через экран</span>
-            <span aria-hidden="true">🫂</span>
+    <div class="bottom-dock">
+        <div id="toastBox" class="liquid-pill toast"></div>
+        <button id="hugBtn" type="button" class="hug-glass-btn">
+            <span>Обнять через экран</span><span aria-hidden="true">🫂</span>
         </button>
     </div>
 
-    <div id="noteModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 sm:p-5 modal-backdrop">
-        <div class="liquid-card sheet-animate w-full max-w-[420px] p-6 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span id="modalEmoji" class="text-2xl">💌</span>
-                    <h4 id="modalTitle" class="font-display text-lg font-bold text-white leading-tight">Заголовок</h4>
+    <!-- Модалка записок -->
+    <div id="noteModal" class="modal-backdrop hidden">
+        <div class="liquid-card modal-sheet">
+            <div class="sec-head" style="align-items:center;">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span id="modalEmoji" style="font-size:24px;">💌</span>
+                    <h4 id="modalTitle" class="font-display sec-title" style="margin:0;">Заголовок</h4>
                 </div>
-                <button id="modalCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+                <button id="modalCloseBtn" type="button" aria-label="Закрыть" class="liquid-tile close-btn">✕</button>
             </div>
-
-            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 min-h-[120px]">
-                <p id="modalBody" class="text-[14px] text-slate-100 leading-relaxed whitespace-pre-line"></p>
+            <div class="comp-box" style="min-height:120px;text-align:left;justify-content:flex-start;align-items:flex-start;">
+                <p id="modalBody" style="white-space:pre-line;"></p>
             </div>
-
-            <div class="flex items-center justify-between gap-3 pt-1">
-                <span class="text-[12px] text-slate-400">твой Лёша</span>
-                <button id="modalNextBtn" type="button" class="px-4 py-2.5 rounded-full bg-white text-[#05060c] text-[12.5px] font-semibold active:scale-95 transition-transform cursor-pointer">
-                    Ещё одну записку →
-                </button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="font-size:12px;color:#94a3b8;">твой Лёша</span>
+                <button id="modalNextBtn" type="button" style="padding:10px 16px;border-radius:9999px;background:#fff;color:#05060c;font-size:12.5px;font-weight:600;cursor:pointer;">Ещё одну записку →</button>
             </div>
         </div>
     </div>
 
-    <div id="secretModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-3 sm:p-5 modal-backdrop">
-        <div class="liquid-card sheet-animate w-full max-w-[420px] p-6 space-y-4 max-h-[88vh] flex flex-col">
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="text-2xl">🔐</span>
+    <!-- Секретное письмо -->
+    <div id="secretModal" class="modal-backdrop hidden">
+        <div class="liquid-card modal-sheet">
+            <div class="sec-head">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span style="font-size:24px;">🔐</span>
                     <div>
-                        <h4 class="font-display text-lg font-bold text-white leading-tight">Секретное письмо</h4>
-                        <p class="font-mono-tech text-[10.5px] text-emerald-300">24.11.2026 • только для Катеньки</p>
+                        <h4 class="font-display sec-title" style="margin:0;">Секретное письмо</h4>
+                        <p class="font-mono-tech text-emerald" style="font-size:10.5px;">24.11.2026 • только для Катеньки</p>
                     </div>
                 </div>
-                <button id="secretCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+                <button id="secretCloseBtn" type="button" aria-label="Закрыть" class="liquid-tile close-btn">✕</button>
             </div>
-
-            <div class="thin-scroll rounded-2xl bg-gradient-to-br from-emerald-500/[0.06] via-white/[0.02] to-violet-500/[0.08] border border-white/10 p-4 overflow-y-auto space-y-3 text-[13.5px] text-slate-100 leading-relaxed">
+            <div class="secret-scroll thin-scroll">
                 <p>Моя родная Катенька, мой любимый котёночек,</p>
                 <p>Если ты нажала три раза на нашу дату — знай, я спрятал это письмо специально для тебя. Без всякого рандома, просто самые честные слова от меня.</p>
                 <p>С 24 ноября 2026 года ты стала для меня человеком, с которым хочется делиться всем: самыми глупыми мемами, уставшими вечерами, тишиной в наушниках и планами на завтра. Даже когда вокруг шумно, дома тяжело, или нас разделяет целый город — я всё равно мысленно с тобой.</p>
                 <p>Я очень ценю твою нежность, твою улыбку и то, как ты остаёшься собой, несмотря ни на что. Всё, чего я хочу — чтобы тебе рядом со мной было спокойно, тепло и безопасно.</p>
                 <p>Все сюрпризы, купоны и объятия никуда не денутся — они ждут момента, когда я наконец-то прижму тебя к себе и не отпущу.</p>
-                <p class="font-semibold text-emerald-200 pt-1">Люблю тебя во всех измерениях.<br>Всегда твой Лёша ❤️🐾</p>
+                <p style="font-weight:600;color:#a7f3d0;">Люблю тебя во всех измерениях.<br>Всегда твой Лёша ❤️🐾</p>
             </div>
         </div>
     </div>
 
-    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-        <div class="liquid-card sheet-animate w-full max-w-[400px] p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-                <span id="lightboxCaption" class="font-display text-[15px] font-bold text-white truncate">Фото</span>
-                <button id="lightboxCloseBtn" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-full liquid-tile flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+    <!-- Лайтбокс -->
+    <div id="lightboxModal" class="modal-backdrop hidden" style="align-items:center;">
+        <div class="liquid-card modal-sheet" style="max-width:400px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span id="lightboxCaption" class="font-display" style="font-size:15px;font-weight:700;color:#fff;">Фото</span>
+                <button id="lightboxCloseBtn" type="button" aria-label="Закрыть" class="liquid-tile close-btn">✕</button>
             </div>
-            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-950/70 border border-white/10 flex items-center justify-center">
-                <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover">
-                <div id="lightboxFallback" class="hidden flex flex-col items-center justify-center gap-2 p-6 text-center">
-                    <span class="text-4xl">🖼️</span>
-                    <p id="lightboxFile" class="font-mono-tech text-xs text-emerald-300 break-all"></p>
-                    <p class="text-[11.5px] text-slate-400">Загрузи этот файл рядом с index.html</p>
+            <div class="photo-frame">
+                <img id="lightboxImg" src="" alt="">
+                <div id="lightboxFallback" class="photo-fallback hidden">
+                    <span style="font-size:36px;">🖼️</span>
+                    <p id="lightboxFile" class="font-mono-tech text-emerald" style="font-size:12px;word-break:break-all;"></p>
+                    <p style="font-size:11.5px;color:#94a3b8;">Загрузи этот файл рядом с index.html</p>
                 </div>
             </div>
         </div>
@@ -1164,12 +1484,10 @@
             function showToast(text) {
                 if (!toastBox) return;
                 toastBox.textContent = text;
-                toastBox.classList.remove('opacity-0', 'translate-y-2');
-                toastBox.classList.add('opacity-100', 'translate-y-0');
+                toastBox.classList.add('show');
                 clearTimeout(toastTimer);
                 toastTimer = setTimeout(function () {
-                    toastBox.classList.remove('opacity-100', 'translate-y-0');
-                    toastBox.classList.add('opacity-0', 'translate-y-2');
+                    toastBox.classList.remove('show');
                 }, 3200);
             }
 
@@ -1193,6 +1511,7 @@
                 }
             }
 
+            // Звёздный фон
             const gCanvas = document.getElementById('galaxyCanvas');
             const gCtx = gCanvas.getContext('2d');
             let gW = 0, gH = 0, stars = [], nebulae = [], comets = [], trail = [];
@@ -1359,41 +1678,36 @@
             initGalaxy();
             renderGalaxy();
 
+            // Таймеры
             const START_DATE = new Date('2026-11-24T00:00:00');
+            const SP_TARGET = new Date('2026-12-26T14:00:00').getTime();
             const elDays = document.getElementById('timerDays');
             const elHours = document.getElementById('timerHours');
             const elMinutes = document.getElementById('timerMinutes');
             const elSeconds = document.getElementById('timerSeconds');
-            const pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
-
-            function tickTimer() {
-                const total = Math.floor(Math.max(0, Date.now() - START_DATE.getTime()) / 1000);
-                elDays.textContent = Math.floor(total / 86400);
-                elHours.textContent = pad2(Math.floor((total % 86400) / 3600));
-                elMinutes.textContent = pad2(Math.floor((total % 3600) / 60));
-                elSeconds.textContent = pad2(total % 60);
-            }
-            tickTimer();
-            setInterval(tickTimer, 1000);
-
-            /* === ЛОГИКА СПОЙЛЕР-БЛОКА C-2411 === */
-            const SP_TARGET = new Date('2026-12-26T14:00:00').getTime();
             const spDays = document.getElementById('spDays');
             const spHours = document.getElementById('spHours');
             const spMins = document.getElementById('spMins');
             const spSecs = document.getElementById('spSecs');
+            const pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
 
-            function tickSpoilerTimer() {
-                const diff = Math.max(0, SP_TARGET - Date.now());
-                const total = Math.floor(diff / 1000);
-                spDays.textContent = pad2(Math.floor(total / 86400));
-                spHours.textContent = pad2(Math.floor((total % 86400) / 3600));
-                spMins.textContent = pad2(Math.floor((total % 3600) / 60));
-                spSecs.textContent = pad2(total % 60);
+            function tickTimers() {
+                const t1 = Math.floor(Math.max(0, Date.now() - START_DATE.getTime()) / 1000);
+                elDays.textContent = Math.floor(t1 / 86400);
+                elHours.textContent = pad2(Math.floor((t1 % 86400) / 3600));
+                elMinutes.textContent = pad2(Math.floor((t1 % 3600) / 60));
+                elSeconds.textContent = pad2(t1 % 60);
+
+                const t2 = Math.floor(Math.max(0, SP_TARGET - Date.now()) / 1000);
+                spDays.textContent = pad2(Math.floor(t2 / 86400));
+                spHours.textContent = pad2(Math.floor((t2 % 86400) / 3600));
+                spMins.textContent = pad2(Math.floor((t2 % 3600) / 60));
+                spSecs.textContent = pad2(t2 % 60);
             }
-            tickSpoilerTimer();
-            setInterval(tickSpoilerTimer, 1000);
+            tickTimers();
+            setInterval(tickTimers, 1000);
 
+            // 7 розовых конвертов
             const spHints = [
                 'Что-то тёплое, чтобы выдохнуть и согреться.',
                 'То, что можно расклеить везде, где хочется.',
@@ -1414,7 +1728,7 @@
 
             const SP_ATTEMPTS_KEY = 'c2411_sp_attempts';
             const SP_OPEN_KEY = 'c2411_sp_open';
-            let spAttempts = parseInt(localStorage.getItem(SP_ATTEMPTS_KEY) || '0', 10);
+            let spAttempts = parseInt(localStorage.getItem(SP_ATTEMPTS_KEY) || '0', 10) || 0;
             let spOpened;
             try {
                 const parsed = JSON.parse(localStorage.getItem(SP_OPEN_KEY) || '[]');
@@ -1424,7 +1738,6 @@
             }
             const spAttemptsEl = document.getElementById('spAttempts');
             const spGridEl = document.getElementById('spGrid');
-
             spAttemptsEl.textContent = spAttempts;
 
             spHints.forEach(function (hint, idx) {
@@ -1434,7 +1747,7 @@
                 btn.type = 'button';
                 btn.className = 'c2411-slot' + (isOpen ? ' is-open' : '') + (day === 7 ? ' col-span-2' : '');
                 btn.innerHTML =
-                    '<div class="flex items-center justify-between text-[11.5px] font-semibold text-pink-300">' +
+                    '<div class="c2411-slot__top">' +
                     '<span>Конверт №' + day + '</span>' +
                     '<span class="sp-lock">' + (isOpen ? '👀' : '🔒') + '</span>' +
                     '</div>' +
@@ -1459,7 +1772,7 @@
                 spGridEl.appendChild(btn);
             });
 
-            // Скретч-слой на canvas
+            // Скретч-слой
             const spCanvas = document.getElementById('spScratchCanvas');
             const spResetBtn = document.getElementById('spResetScratch');
             if (spCanvas && spResetBtn) {
@@ -1475,8 +1788,6 @@
 
                     spCtx.globalCompositeOperation = 'source-over';
                     spCtx.globalAlpha = 1;
-                    spCtx.fillStyle = '#090d1a';
-                    spCtx.fillRect(0, 0, rect.width, rect.height);
                     const grad = spCtx.createLinearGradient(0, 0, rect.width, rect.height);
                     grad.addColorStop(0, '#1e293b');
                     grad.addColorStop(0.5, '#3b2f63');
@@ -1484,7 +1795,7 @@
                     spCtx.fillStyle = grad;
                     spCtx.fillRect(0, 0, rect.width, rect.height);
 
-                    spCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                    spCtx.fillStyle = 'rgba(255, 255, 255, 0.80)';
                     spCtx.font = '600 13px Inter, -apple-system, sans-serif';
                     spCtx.textAlign = 'center';
                     spCtx.textBaseline = 'middle';
@@ -1510,6 +1821,7 @@
                 paintScratch();
             }
 
+            // Секретное письмо
             const secretDateBtn = document.getElementById('secretDateBtn');
             const secretModal = document.getElementById('secretModal');
             const secretCloseBtn = document.getElementById('secretCloseBtn');
@@ -1524,20 +1836,12 @@
                     const rect = secretDateBtn.getBoundingClientRect();
                     spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🔐', '❤️', '✨', '💚', '🐾'], 18);
                     secretModal.classList.remove('hidden');
-                    secretModal.classList.add('flex');
                 }
             });
-            secretCloseBtn.addEventListener('click', function () {
-                secretModal.classList.add('hidden');
-                secretModal.classList.remove('flex');
-            });
-            secretModal.addEventListener('click', function (e) {
-                if (e.target === secretModal) {
-                    secretModal.classList.add('hidden');
-                    secretModal.classList.remove('flex');
-                }
-            });
+            secretCloseBtn.addEventListener('click', function () { secretModal.classList.add('hidden'); });
+            secretModal.addEventListener('click', function (e) { if (e.target === secretModal) secretModal.classList.add('hidden'); });
 
+            // Плеер
             const playlist = [
                 { title: 'Я и твой кот', artist: 'Свидание', src: 'music.mp3' },
                 { title: 'Случайная любовь', artist: 'Свидание', src: 'track2.mp3' },
@@ -1595,16 +1899,13 @@
                     const isActive = idx === currentTrackIdx;
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-left transition-all cursor-pointer border ' +
-                        (isActive
-                            ? 'bg-emerald-400/15 border-emerald-300/45'
-                            : 'bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.07]');
+                    btn.className = 'track-row' + (isActive ? ' active' : '');
                     btn.innerHTML =
-                        '<div class="min-w-0">' +
-                        '<p class="text-[12.5px] font-semibold truncate ' + (isActive ? 'text-emerald-200' : 'text-white/90') + '">' + track.title + '</p>' +
-                        '<p class="text-[10.5px] text-slate-400 truncate">' + track.artist + '</p>' +
+                        '<div style="min-width:0;">' +
+                        '<p style="font-size:12.5px;font-weight:600;color:' + (isActive ? '#a7f3d0' : '#f8fafc') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + track.title + '</p>' +
+                        '<p style="font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + track.artist + '</p>' +
                         '</div>' +
-                        '<span class="font-mono-tech text-[10px] shrink-0 ' + (isActive ? 'text-emerald-300' : 'text-slate-500') + '">' + (isActive ? '♪' : track.src) + '</span>';
+                        '<span class="font-mono-tech" style="font-size:10px;flex-shrink:0;color:' + (isActive ? '#6ee7b7' : '#64748b') + ';">' + (isActive ? '♪' : track.src) + '</span>';
                     btn.addEventListener('click', function () { loadTrack(idx, true); });
                     playlistItemsEl.appendChild(btn);
                 });
@@ -1643,7 +1944,6 @@
 
             playlistToggleBtn.addEventListener('click', function () {
                 const isHidden = playlistDrawer.classList.toggle('hidden');
-                playlistDrawer.classList.toggle('flex', !isHidden);
                 playlistChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
             });
 
@@ -1709,6 +2009,7 @@
 
             renderPlaylist();
 
+            // Лайтбокс
             const lightboxModal = document.getElementById('lightboxModal');
             const lightboxImg = document.getElementById('lightboxImg');
             const lightboxCaption = document.getElementById('lightboxCaption');
@@ -1729,21 +2030,13 @@
                     };
                     lightboxImg.src = src;
                     lightboxModal.classList.remove('hidden');
-                    lightboxModal.classList.add('flex');
                 });
             });
 
-            lightboxCloseBtn.addEventListener('click', function () {
-                lightboxModal.classList.add('hidden');
-                lightboxModal.classList.remove('flex');
-            });
-            lightboxModal.addEventListener('click', function (e) {
-                if (e.target === lightboxModal) {
-                    lightboxModal.classList.add('hidden');
-                    lightboxModal.classList.remove('flex');
-                }
-            });
+            lightboxCloseBtn.addEventListener('click', function () { lightboxModal.classList.add('hidden'); });
+            lightboxModal.addEventListener('click', function (e) { if (e.target === lightboxModal) lightboxModal.classList.add('hidden'); });
 
+            // Записки
             const noteCategories = {
                 sad: {
                     emoji: '🌧️',
@@ -1905,24 +2198,16 @@
                 modalBody.textContent = cat.deck.next();
                 modalBody.classList.add('spring-in');
                 noteModal.classList.remove('hidden');
-                noteModal.classList.add('flex');
             }
 
             document.querySelectorAll('.open-note-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () { showNote(btn.dataset.cat); });
             });
             modalNextBtn.addEventListener('click', function () { if (activeCatKey) showNote(activeCatKey); });
-            modalCloseBtn.addEventListener('click', function () {
-                noteModal.classList.add('hidden');
-                noteModal.classList.remove('flex');
-            });
-            noteModal.addEventListener('click', function (e) {
-                if (e.target === noteModal) {
-                    noteModal.classList.add('hidden');
-                    noteModal.classList.remove('flex');
-                }
-            });
+            modalCloseBtn.addEventListener('click', function () { noteModal.classList.add('hidden'); });
+            noteModal.addEventListener('click', function (e) { if (e.target === noteModal) noteModal.classList.add('hidden'); });
 
+            // Комплименты
             const complimentsDeck = new ShuffleDeck(buildUniquePool(
                 [
                     'Потому что с тобой даже самый обычный серый день сразу становится тёплым.',
@@ -1962,13 +2247,12 @@
                 compText.classList.add('spring-in');
             });
 
+            // Купоны
             document.querySelectorAll('.coupon-btn').forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                     const isActive = btn.classList.toggle('coupon-activated');
                     const statusEl = btn.querySelector('.coupon-status');
-                    if (statusEl) {
-                        statusEl.textContent = isActive ? 'активировано ✓' : 'нажми';
-                    }
+                    if (statusEl) statusEl.textContent = isActive ? 'активировано ✓' : 'нажми';
                     if (isActive) {
                         const rect = btn.getBoundingClientRect();
                         spawnBurst(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, ['🎟️', '❤️', '✨', '💚', '🐾'], 14);
@@ -1977,6 +2261,7 @@
                 });
             });
 
+            // Обнять через экран
             const hugDeck = new ShuffleDeck(buildUniquePool(
                 ['Обнял тебя крепко-крепко, коть 🤍', 'Лёша рядом, даже через экран'],
                 function () {
